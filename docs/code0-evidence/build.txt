@@ -1,0 +1,27 @@
+
+> vestiaire@1.0.0 build
+> vite build frontend
+
+vite v7.3.8 building client environment for production...
+transforming...
+node_modules/lucide-react/dist/esm/context.mjs (2:0): Module level directives cause errors when bundled, "use client" in "node_modules/lucide-react/dist/esm/context.mjs" was ignored.
+node_modules/lucide-react/dist/esm/Icon.mjs (2:0): Module level directives cause errors when bundled, "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" was ignored.
+node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/index.mjs" was ignored.
+node_modules/react-router/dist/development/dom-export.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/dom-export.mjs" was ignored.
+✓ 2265 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            0.42 kB │ gzip:  0.29 kB
+dist/assets/dm-sans-latin-400-normal-CW0RaeGs.woff2       14.20 kB
+dist/assets/dm-sans-latin-500-normal-B9HHJjqV.woff2       14.30 kB
+dist/assets/bodoni-moda-latin-400-normal-CIWtV3SY.woff2   14.53 kB
+dist/assets/bodoni-moda-latin-600-normal-DbXDFeqY.woff2   14.95 kB
+dist/assets/bodoni-moda-latin-400-italic-DB-bun8K.woff2   16.55 kB
+dist/assets/dm-sans-latin-400-normal-BwCSEQnW.woff        18.36 kB
+dist/assets/dm-sans-latin-500-normal-Dr3UlScf.woff        18.52 kB
+dist/assets/bodoni-moda-latin-400-normal-9rKXKbpF.woff    18.88 kB
+dist/assets/bodoni-moda-latin-600-normal-DgnCXU2s.woff    19.30 kB
+dist/assets/bodoni-moda-latin-400-italic-O_MaDy27.woff    21.16 kB
+dist/assets/index-C61X8c-3.css                            10.23 kB │ gzip:  3.23 kB
+dist/assets/index-CqCGhRWp.js                            308.08 kB │ gzip: 98.47 kB
+✓ built in 14.27s

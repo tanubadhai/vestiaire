@@ -1,0 +1,2 @@
+# Vestiaire
+A single local workspace for people rediscovering their own clothes. Open straight into an editorial wardrobe gallery, pick familiar pieces, compose looks and plan dates. The styling board must work with keyboard, mouse and touch. Keep the clothing central, distinguish plans from wear and support reduced motion. Built for desktop and mobile browsers with MERN. No public sharing or accounts.

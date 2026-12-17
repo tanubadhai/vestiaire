@@ -1,0 +1,7 @@
+Board 600 centre px 210
+Pointer travel 60 saved x (%) 44.5
+Board 320 centre px 142.390625
+Board 600 centre px 210
+Pointer travel 63 saved x (%) 45
+Board 320 centre px 144
+PASS: saved position is proportional

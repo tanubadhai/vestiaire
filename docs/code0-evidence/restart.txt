@@ -1,0 +1,3 @@
+Before [ 9, 3 ]
+After [ 9, 3 ]
+PASS: same garment and outfit IDs after restart

@@ -1,0 +1,5 @@
+
+> vestiaire@1.0.0 lint
+> eslint backend frontend/src tests
+
+Exit code 0

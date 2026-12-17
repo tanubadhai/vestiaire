@@ -1,0 +1,25 @@
+Referenced garment DELETE 409 {"error":"Remove this piece from saved looks first."}
+POST /api/outfits {
+  "name": "Test look",
+  "occasion": "",
+  "aesthetic": "",
+  "notes": "",
+  "items": [
+    {
+      "garment": "6b238b9804c36bc159fcbdcd",
+      "x": 57.26226107746518,
+      "y": 51.19158099652594,
+      "size": 42,
+      "angle": 0
+    },
+    {
+      "garment": "6b238b9804c36bc159fcbdce",
+      "x": 50,
+      "y": 50,
+      "size": 43,
+      "angle": 1
+    }
+  ]
+}
+PASS: mobile layer positions, sizes, order and angles match POST
+Browser flows passed

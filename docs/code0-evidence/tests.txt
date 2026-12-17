@@ -1,0 +1,17 @@
+
+> vestiaire@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 [workspace]
+
+ ✓ tests/api.test.js > rejects missing fields, invalid IDs and unsupported uploads 520ms
+ ✓ tests/api.test.js > creates, reads, updates, stars and deletes a photo record 412ms
+ ✓ tests/api.test.js > preserves transformations and order, guards both references and calendar uniqueness 744ms
+ ✓ tests/api.test.js > counts distinct saved looks per piece, including unused garments 2ms
+ ✓ tests/api.test.js > rejects foreign origins and hides database errors 28ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:38:18
+   Duration  20.67s (transform 648ms, setup 0ms, import 14.19s, tests 5.22s, environment 0ms)
