@@ -92,8 +92,17 @@ try {
           await p.getByText("Forgot password?").click();
           await p.getByText("Email a reset code").waitFor();
         }
-        if (path === "register")
+        if (path === "register") {
           await p.getByText("Create an account", { exact: true }).click();
+          const analytics = p.getByRole("checkbox", {
+            name: "Share usage analytics",
+          });
+          assert.equal(await analytics.isChecked(), true);
+          await analytics.focus();
+          await p.keyboard.press("Space");
+          assert.equal(await analytics.isChecked(), false);
+          console.log(width, "signup default and keyboard opt-out passed");
+        }
       } else {
         await p.goto(
           base + "/" + (path === "home" ? "" : path) + "?demo=Coquette",

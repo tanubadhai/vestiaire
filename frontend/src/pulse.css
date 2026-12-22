@@ -119,3 +119,41 @@
     gap: 8px;
   }
 }
+
+.usageNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.usageNotice p {
+  max-width: 65ch;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.usageNotice .actions {
+  flex-wrap: wrap;
+  margin: 0;
+}
+.entryPanel label.usageChoice,
+.accountPanel label.usageChoice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.entryPanel .usageChoice input[type="checkbox"],
+.accountPanel .usageChoice input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 2px 0;
+}

@@ -88,7 +88,15 @@ export function useWorkspace(user) {
   }, [user.id]);
   async function updatePulse(input) {
     await api("pulse", "PUT", input, user.id);
-    setPulse((old) => ({ ...old, ...input }));
+    setPulse((old) => ({
+      ...old,
+      ...input,
+      ...("enabled" in input
+        ? { notice: false, trends: false }
+        : "trends" in input
+          ? { notice: false }
+          : {}),
+    }));
   }
   const track = useCallback(
     (action, feature = section(location.pathname)) => {

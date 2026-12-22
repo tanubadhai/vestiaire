@@ -27,6 +27,59 @@ export function ActivityMeter() {
   }, [pulse?.enabled, key, track]);
   return null;
 }
+export function UsageNotice() {
+  const { pulse, updatePulse } = useData();
+  const [busy, set] = useState(false),
+    [error, warn] = useState(false);
+  if (!pulse?.notice) return null;
+  async function choose(input) {
+    set(true);
+    try {
+      await updatePulse(input);
+    } catch {
+      warn(true);
+    } finally {
+      set(false);
+    }
+  }
+  return (
+    <aside className="usageNotice" aria-label="Usage analytics">
+      <div>
+        <strong>
+          {pulse.enabled
+            ? "Usage analytics are now on by default"
+            : "Usage analytics are still off"}
+        </strong>
+        <p>
+          Vestiaire links daily feature opens, saves and focused minutes to your
+          account for up to 90 days. Photos, text, searches and past activity
+          are excluded. Change this anytime in My account.
+        </p>
+        {error && <p role="alert">Could not save your choice. Try again.</p>}
+      </div>
+      <div className="actions">
+        <button
+          className="outline"
+          disabled={busy}
+          onClick={() =>
+            choose(pulse.enabled ? { enabled: false } : { notice: false })
+          }
+        >
+          {pulse.enabled ? "Turn off and delete activity" : "Keep off"}
+        </button>
+        <button
+          className="outline"
+          disabled={busy}
+          onClick={() =>
+            choose(pulse.enabled ? { notice: false } : { enabled: true })
+          }
+        >
+          {pulse.enabled ? "Got it" : "Turn on"}
+        </button>
+      </div>
+    </aside>
+  );
+}
 export function Choices({ close }) {
   const { pulse, updatePulse } = useData();
   const [busy, set] = useState(false),
@@ -36,11 +89,13 @@ export function Choices({ close }) {
     try {
       await updatePulse(input);
       say(
-        "opinion" in input
-          ? "Feedback updated."
-          : input.enabled
-            ? "Usage analytics are on."
-            : "Analytics off. Your activity history was removed.",
+        "trends" in input
+          ? "Catalogue preference updated."
+          : "opinion" in input
+            ? "Feedback updated."
+            : input.enabled
+              ? "Usage analytics are on."
+              : "Analytics off. Your activity history was removed.",
       );
     } catch {
       say("Could not update this choice. Please try again.");
@@ -65,14 +120,25 @@ export function Choices({ close }) {
         <p>
           Optional. Help improve Vestiaire by sharing daily feature opens,
           completed saves and approximate active minutes. We link counts to your
-          account for up to 90 days. Your current catalogue likes, pins and
-          favourites contribute to group trends. No typed text, photos or
-          searches are sent with these events.
+          account for up to 90 days. No typed text, photos or searches are sent
+          with these events.
         </p>
         <p>
           Turning this off removes your activity and excludes your choices from
           trends. Your saved work and personal recommendations stay intact.
         </p>
+        {pulse.enabled && (
+          <label className="usageChoice">
+            <input
+              type="checkbox"
+              checked={!!pulse.trends}
+              disabled={busy}
+              onChange={(e) => save({ trends: e.target.checked })}
+            />
+            Include my current catalogue likes, pins and favourites in group
+            trends
+          </label>
+        )}
         <button
           className="outline"
           disabled={busy}
@@ -169,7 +235,14 @@ export function Owner() {
     return () => {
       active = false;
     };
-  }, [user.id, pulse?.owner, pulse?.enabled, pulse?.opinion, version]);
+  }, [
+    user.id,
+    pulse?.owner,
+    pulse?.enabled,
+    pulse?.trends,
+    pulse?.opinion,
+    version,
+  ]);
   useEffect(() => {
     if (!pulse?.owner) return;
     const timer = window.setInterval(() => {
@@ -273,8 +346,8 @@ export function Owner() {
       </small>
       <h2>Audience</h2>
       <p>
-        {signals.sample} opted in. Active means a recorded feature event. Demo
-        visitors are excluded.
+        {signals.enabled} accounts have analytics enabled. Active means a
+        recorded feature event. Demo visitors are excluded.
       </p>
       <Metrics
         items={[
@@ -340,7 +413,7 @@ export function Owner() {
           </tbody>
         </table>
       ) : (
-        <p>Waiting for opt-in activity.</p>
+        <p>Waiting for activity.</p>
       )}
       <Bars
         title="Studio and planner days without a save"
@@ -358,8 +431,8 @@ export function Owner() {
       </p>
       <h2>Style signals</h2>
       <p>
-        Current catalogue choices only. Each result needs at least five
-        participating accounts.
+        {signals.sample} participants share current catalogue choices. Each
+        result needs at least five participating accounts.
       </p>
       <div className="pulseGrid">
         <Bars title="Aesthetics" items={signals.styles} />

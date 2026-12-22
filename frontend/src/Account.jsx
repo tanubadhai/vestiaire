@@ -108,6 +108,7 @@ function SignIn({ done }) {
   async function submit(e) {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(e.currentTarget));
+    if (newUser) body.analytics = body.analytics === "on";
     warn("");
     wait(true);
     try {
@@ -162,7 +163,7 @@ function SignIn({ done }) {
           <p>
             {newUser
               ? cloud
-                ? "Start with 450 pieces and 120 styled looks. Your uploads stay private. Usage analytics are optional and off by default. We count signups and service errors without storing personal details in those counts."
+                ? "Start with 450 pieces and 120 styled looks. Your uploads stay private. We count signups and service errors without storing personal details in those counts."
                 : "Choose a starting wardrobe. You can add your own pieces anytime."
               : location.pathname === "/admin"
                 ? "Sign in with your Vestiaire owner account. Verify its email in My account → Security & recovery. Your Brevo login is separate."
@@ -226,6 +227,21 @@ function SignIn({ done }) {
                   Use 12 to 128 characters. After joining, open My account →
                   Security & recovery to save a backup code and check email
                   verification.
+                </small>
+                <label className="usageChoice">
+                  <input
+                    type="checkbox"
+                    name="analytics"
+                    defaultChecked
+                    aria-describedby="usageNote"
+                  />
+                  Share usage analytics
+                </label>
+                <small id="usageNote">
+                  On by default. We link daily feature opens, saves and focused
+                  minutes to your account for up to 90 days. Uncheck now or turn
+                  off and delete activity in My account. Photos, text and
+                  searches are excluded.
                 </small>
                 {!cloud && (
                   <label>

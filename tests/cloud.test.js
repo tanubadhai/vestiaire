@@ -308,6 +308,51 @@ it("uses HTTPS, Atlas-style transactions, separate accounts and persistent prefe
     const { Activity } = await import("../backend/pulse.js");
     await api.get("/api/owner").set(h2).expect(403);
     const hit = { feature: "studio", action: "open" };
+    const settings = async () =>
+      (await api.get("/api/pulse").set(h2).expect(200)).body;
+    expect(await settings()).toMatchObject({
+      enabled: true,
+      notice: false,
+      trends: false,
+    });
+    await api.post("/api/pulse").set(h2).send(hit).expect(204);
+    await User.updateOne(
+      { _id: oldOwner },
+      { $unset: { analytics: 1, analyticsNoticeSeen: 1, catalogueTrends: 1 } },
+    );
+    expect(await settings()).toMatchObject({
+      enabled: true,
+      notice: true,
+      trends: false,
+    });
+    await api.post("/api/pulse").set(h2).send(hit).expect(204);
+    await api.put("/api/pulse").set(h2).send({ notice: false }).expect(204);
+    expect(await settings()).toMatchObject({
+      enabled: true,
+      notice: false,
+      trends: false,
+    });
+    await User.updateOne(
+      { _id: oldOwner },
+      { $set: { analytics: true }, $unset: { analyticsNoticeSeen: 1 } },
+    );
+    expect(await settings()).toMatchObject({
+      enabled: true,
+      notice: false,
+      trends: true,
+    });
+    await api.put("/api/pulse").set(h2).send({ enabled: false }).expect(204);
+    expect(await Activity.countDocuments({ owner: oldOwner })).toBe(0);
+    await User.updateOne(
+      { _id: oldOwner },
+      { $unset: { analyticsNoticeSeen: 1 } },
+    );
+    expect(await settings()).toMatchObject({
+      enabled: false,
+      notice: true,
+      trends: false,
+    });
+    await api.put("/api/pulse").set(h2).send({ trends: true }).expect(409);
     await api.post("/api/pulse").set(h2).send(hit).expect(403);
     await api
       .put("/api/pulse")
@@ -457,6 +502,7 @@ it("uses HTTPS, Atlas-style transactions, separate accounts and persistent prefe
       .get("/api/owner")
       .set(sessionHeaders)
       .expect(200);
+    expect(dashboard.body.signals).toMatchObject({ enabled: 1, sample: 0 });
     expect(dashboard.body.daily).toBe(1);
     expect(dashboard.body.pages[0]).toMatchObject({
       name: "Studio",

@@ -25,7 +25,9 @@ export const User = mongoose.model(
       community: { type: Boolean, index: true, default: false },
       recovery: { type: String, select: false },
       verified: Boolean,
-      analytics: { type: Boolean, default: false },
+      analytics: Boolean,
+      analyticsNoticeSeen: Boolean,
+      catalogueTrends: Boolean,
       opinion: String,
       mailCode: { type: String, select: false },
       mailCodeUntil: Date,
@@ -55,6 +57,7 @@ const credentials = z.object({
 });
 const registration = credentials.extend({
   name: z.string().trim().min(1).max(60),
+  analytics: z.boolean().default(true),
   starter: z.enum(["full", "small", "empty"]).default("full"),
 });
 const derive = promisify(scrypt);
@@ -153,7 +156,9 @@ async function limit(req, res, next) {
   next();
 }
 auth.post("/auth/register", limit, async (req, res) => {
-  const { name, email, password, starter } = registration.parse(req.body);
+  const { name, email, password, starter, analytics } = registration.parse(
+    req.body,
+  );
   if (cloud) await budget("all-signups", 40, 3600);
   await count("submitted");
   const salt = randomBytes(16).toString("hex");
@@ -162,6 +167,9 @@ auth.post("/auth/register", limit, async (req, res) => {
     email,
     salt,
     hash: await passwordHash(password, salt),
+    analytics,
+    analyticsNoticeSeen: true,
+    catalogueTrends: false,
   });
   const owner = user._id;
   try {

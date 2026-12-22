@@ -23,7 +23,7 @@
 | Styling | 450 photographic catalogue pieces and 120 styled looks. Theme compatibility checks, garment readiness, locked layers and a diversity penalty constrain the shortlist. |
 | Recommendations | Sparse preference vectors, cosine similarity, co-wear associations and optional logistic scoring. A weekly reranker balances preferred colours and aesthetics against recent repetition. |
 | Personal analytics | Calendar-aware wear aggregation, style clusters, cost per wear, monthly reports and an optional local [Python and DuckDB pipeline](analysis/README.md) |
-| Product analytics | Opt-in daily counters, rolling active accounts, retention cohorts, engagement segments, aggregate JSON export and a verified-owner dashboard |
+| Product analytics | Optional daily counters with one-click opt-out, rolling active accounts, retention cohorts, engagement segments, aggregate JSON export and a verified-owner dashboard |
 | Account protection | Owner-scoped records, HTTP-only sessions, passkeys, single-use recovery codes, optional verified email resets, revocable snapshot links and encrypted offline copies |
 
 ### How data flows
@@ -33,13 +33,13 @@ flowchart LR
   UI[React wardrobe] --> API[Express API]
   API --> DB[(MongoDB)]
   UI --> Rank[In-browser ranking]
-  UI -->|Opt-in counters| API
+  UI -->|Usage counters| API
   DB --> Report[Server aggregation]
   Report -->|Verified owner only| Pulse[Studio pulse]
   UI -->|Private diary export| Local[Local Python analysis]
 ```
 
-Personal recommendations work with usage analytics disabled. **My account → Usage analytics** explains the optional counters and lets participants delete them. Product feedback is separate from private style notes. The dashboard uses aggregate data and hides style results with fewer than five participants. [Read the metric definitions and limits](docs/ANALYTICS.md).
+Usage counters default to on for new registrations and accounts with no saved choice. Uncheck the box at signup or turn them off at any time. Existing off settings stay off. Personal recommendations work with usage analytics disabled. **My account → Usage analytics** explains the optional counters and lets participants delete them. Product feedback is separate from private style notes. The dashboard uses aggregate data and hides style results with fewer than five participants. [Read the metric definitions and limits](docs/ANALYTICS.md).
 
 ## Run locally
 

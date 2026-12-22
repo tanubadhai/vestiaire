@@ -52,6 +52,9 @@ try {
   await p.getByLabel("Name", { exact: true }).fill("Owner");
   await p.getByLabel("Email", { exact: true }).fill(address);
   await p.getByLabel("Password", { exact: true }).fill(password);
+  const checkbox = p.getByRole("checkbox", { name: "Share usage analytics" });
+  assert.equal(await checkbox.isChecked(), true);
+  await checkbox.uncheck();
   await btn("Create account").click();
   await btn("My account").click();
   await text("Usage analytics · Off").waitFor();
@@ -125,12 +128,13 @@ try {
   const member = await other.newPage();
   await member.goto(base + "/admin");
   await member.getByRole("button", { name: "Open My account" }).click();
-  await member.getByText("Usage analytics · Off").waitFor();
+  await member.getByText("Usage analytics · On").waitFor();
   assert.equal(await member.getByText("Open owner dashboard").count(), 0);
   await check(1);
-  await member.getByText("Usage analytics · Off").click();
-  await member.getByText("Allow usage analytics").click();
-  await member.getByText("Usage analytics · On").waitFor();
+  assert.equal(
+    (await (await api.get(base + "/api/pulse")).json()).trends,
+    false,
+  );
   await member.keyboard.press("Escape");
   const observed = member.waitForResponse(
     (r) =>
@@ -145,6 +149,29 @@ try {
   assert.equal(
     (await api.put(base + "/api/pulse", { data: { enabled: false } })).status(),
     204,
+  );
+  await check(1);
+  await member.reload();
+  await member.getByRole("button", { name: "My account" }).click();
+  await member.getByText("Usage analytics · Off").waitFor();
+  await check(1);
+  const { User } = await import("../backend/auth.js");
+  const memberId = (await created.json()).id;
+  await User.updateOne(
+    { _id: memberId },
+    { $unset: { analytics: 1, analyticsNoticeSeen: 1, catalogueTrends: 1 } },
+  );
+  await member.reload();
+  await member.getByText("Usage analytics are now on by default").waitFor();
+  await member
+    .getByRole("button", { name: "Turn off and delete activity" })
+    .click();
+  await member
+    .getByText("Usage analytics are now on by default")
+    .waitFor({ state: "detached" });
+  assert.equal(
+    (await (await api.get(base + "/api/pulse")).json()).enabled,
+    false,
   );
   await check(1);
   await other.close();

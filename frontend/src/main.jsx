@@ -1,4 +1,4 @@
-import { ActivityMeter, Owner } from "./Pulse";
+import { ActivityMeter, Owner, UsageNotice } from "./Pulse";
 import { Shared } from "./Security";
 import { themes } from "./themes";
 import { Access, Account } from "./Account";
@@ -195,6 +195,7 @@ function App({ user }) {
         </div>
       </header>
       <main id="content" tabIndex={-1}>
+        <UsageNotice />
         {user.offline && (
           <div className="demoBar">
             Offline copy · Save changes via My account before leaving.

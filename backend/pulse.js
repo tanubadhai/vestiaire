@@ -130,6 +130,19 @@ export function summarizeActivity(rows, now = Date.now()) {
     pages: [...pages.values()].sort((a, b) => b.open - a.open),
   };
 }
+// Missing means no preference was ever recorded. A stored false always wins.
+const usageFilter = { analytics: { $ne: false } };
+const trendFilter = { analytics: true, catalogueTrends: { $ne: false } };
+function settings(u) {
+  const enabled = u.analytics !== false;
+  return {
+    enabled,
+    notice: !u.analyticsNoticeSeen && u.analytics !== true,
+    trends: u.analytics === true && u.catalogueTrends !== false,
+    owner: isOwner(u),
+    opinion: u.opinion || "",
+  };
+}
 async function trends(User) {
   const names = new Map(edits.map((e) => [e.name, e.style]));
   const labels = new Map(catalog.map((g) => [g.asset, g.name]));
@@ -142,7 +155,7 @@ async function trends(User) {
     likes = new Map(),
     pins = new Map(),
     pieces = new Map();
-  const users = User.find({ analytics: true, ready: true })
+  const users = User.find({ ...trendFilter, ready: true })
     .select("preferences.ratings preferences.pins")
     .lean()
     .cursor();
@@ -176,7 +189,7 @@ async function trends(User) {
           from: User.collection.name,
           localField: "owner",
           foreignField: "_id",
-          pipeline: [{ $match: { analytics: true } }, { $project: { _id: 1 } }],
+          pipeline: [{ $match: trendFilter }, { $project: { _id: 1 } }],
           as: "consent",
         },
       },
@@ -191,6 +204,7 @@ async function trends(User) {
   const safe = (m) => top(m).filter((r) => r.n >= 5);
   return {
     sample,
+    enabled: await User.countDocuments({ ...usageFilter, ready: true }),
     styles: safe(styles),
     shifts: safe(recent)
       .filter((r) => prior.get(r.name) >= 5)
@@ -203,18 +217,16 @@ async function trends(User) {
 export function pulse(app, User, mutate, budget) {
   app.get("/api/pulse", async (req, res) => {
     const u = await User.findById(req.owner).select(
-      "analytics email verified opinion",
+      "analytics analyticsNoticeSeen catalogueTrends email verified opinion",
     );
-    res.json({
-      enabled: !!u.analytics,
-      owner: isOwner(u),
-      opinion: u.opinion || "",
-    });
+    res.json(settings(u));
   });
   app.put("/api/pulse", async (req, res) => {
     const input = z
       .union([
         z.object({ enabled: z.boolean() }).strict(),
+        z.object({ notice: z.literal(false) }).strict(),
+        z.object({ trends: z.boolean() }).strict(),
         z
           .object({
             opinion: z.enum(["Helpful", "Confusing", "Missing features", ""]),
@@ -223,7 +235,24 @@ export function pulse(app, User, mutate, budget) {
       ])
       .parse(req.body);
     await mutate(req.owner, async () => {
-      if ("opinion" in input)
+      if ("notice" in input)
+        await User.updateOne(
+          { _id: req.owner },
+          { $set: { analyticsNoticeSeen: true } },
+        );
+      else if ("trends" in input) {
+        const changed = await User.updateOne(
+          { _id: req.owner, ...usageFilter },
+          {
+            $set: {
+              analytics: true,
+              catalogueTrends: input.trends,
+              analyticsNoticeSeen: true,
+            },
+          },
+        );
+        if (!changed.matchedCount) fail(409, "Enable usage analytics first.");
+      } else if ("opinion" in input)
         await User.updateOne(
           { _id: req.owner },
           { $set: { opinion: input.opinion } },
@@ -231,7 +260,13 @@ export function pulse(app, User, mutate, budget) {
       else {
         await User.updateOne(
           { _id: req.owner },
-          { $set: { analytics: input.enabled } },
+          {
+            $set: {
+              analytics: input.enabled,
+              analyticsNoticeSeen: true,
+              catalogueTrends: false,
+            },
+          },
         );
         if (!input.enabled) await Activity.deleteMany({ owner: req.owner });
       }
@@ -242,7 +277,7 @@ export function pulse(app, User, mutate, budget) {
     const { feature, action } = event.parse(req.body);
     const now = Date.now();
     await mutate(req.owner, async () => {
-      if (!(await User.exists({ _id: req.owner, analytics: true })))
+      if (!(await User.exists({ _id: req.owner, ...usageFilter })))
         fail(403, "Analytics are off.");
       await Activity.updateOne(
         { owner: req.owner, date: stamp(now) },
