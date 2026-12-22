@@ -1,0 +1,3389 @@
+[
+  {
+    "id": "123302194",
+    "category": "Outerwear",
+    "colour": "Black",
+    "type": "Moto Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "142913421",
+    "category": "Tops",
+    "brand": "Bikbok",
+    "colour": "Blue",
+    "type": "Wrap Crop",
+    "publicPhoto": true
+  },
+  {
+    "id": "191681155",
+    "category": "Bags",
+    "colour": "Pink",
+    "type": "Satchel",
+    "publicPhoto": true
+  },
+  {
+    "id": "204600139",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Flared Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "54722281",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Fitted Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "153215869",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Black",
+    "type": "Pointed Pumps",
+    "publicPhoto": true
+  },
+  {
+    "id": "199419964",
+    "category": "Dresses",
+    "colour": "Navy",
+    "type": "Pleated Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "158619132",
+    "category": "Outerwear",
+    "brand": "Lapidus",
+    "colour": "Blue",
+    "type": "Double Breasted Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "183803986",
+    "category": "Skirts",
+    "brand": "Na-Kd",
+    "colour": "Rose",
+    "type": "Pleated Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "179485639",
+    "category": "Tops",
+    "brand": "Bikbok",
+    "colour": "Black",
+    "type": "Cami",
+    "publicPhoto": true
+  },
+  {
+    "id": "171279789",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Floral Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "197253142",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Taupe",
+    "type": "Slouch Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "185171176",
+    "category": "Tops",
+    "colour": "Rust",
+    "type": "Crop",
+    "publicPhoto": true
+  },
+  {
+    "id": "170545664",
+    "category": "Tops",
+    "colour": "Black",
+    "type": "Crop",
+    "publicPhoto": true
+  },
+  {
+    "id": "177912460",
+    "category": "Tops",
+    "brand": "Zara",
+    "colour": "Black",
+    "type": "Stripe Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "103161576",
+    "category": "Tops",
+    "brand": "Gina Tricot",
+    "colour": "Blush",
+    "type": "Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "65481460",
+    "category": "Tops",
+    "colour": "Grey",
+    "type": "Crew Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "199461161",
+    "category": "Tops",
+    "brand": "Signature",
+    "colour": "Teal",
+    "type": "Stripe Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "181955375",
+    "category": "Tops",
+    "brand": "Lindex",
+    "colour": "Navy",
+    "type": "Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "204556489",
+    "category": "Tops",
+    "brand": "Ellos",
+    "colour": "Green",
+    "type": "Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "147393563",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Sage",
+    "type": "Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "203213315",
+    "category": "Tops",
+    "colour": "White",
+    "type": "Stripe Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "178810380",
+    "category": "Tops",
+    "colour": "Black",
+    "type": "Contrast Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "96348877",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Coral",
+    "type": "Cardigan",
+    "publicPhoto": true
+  },
+  {
+    "id": "207035851",
+    "category": "Tops",
+    "brand": "Gina Tricot",
+    "colour": "Lilac",
+    "type": "Hoodie",
+    "publicPhoto": true
+  },
+  {
+    "id": "151872865",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "153767946",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Blue",
+    "type": "Plaid Shirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "17563947",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Green",
+    "type": "Print Shirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "65679363",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Blue",
+    "type": "Oxford Shirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "123048031",
+    "category": "Tops",
+    "colour": "White",
+    "type": "Speckled Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "200027558",
+    "category": "Tops",
+    "colour": "Grey",
+    "type": "Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "51920651",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Pink",
+    "type": "Shell Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "120893241",
+    "category": "Tops",
+    "brand": "Zara",
+    "colour": "Black",
+    "type": "Long Sleeve Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "199128972",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Grey",
+    "type": "Rib Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "122494912",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Cropped Sweatshirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "204272002",
+    "category": "Tops",
+    "brand": "Mango",
+    "colour": "Beige",
+    "type": "Oversized Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "149152165",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Pattern Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "119688580",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Stripe Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "167452099",
+    "category": "Tops",
+    "colour": "Grey",
+    "type": "Strappy Cami",
+    "publicPhoto": true
+  },
+  {
+    "id": "139361000",
+    "category": "Tops",
+    "brand": "Zara",
+    "colour": "Black",
+    "type": "Shirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "180816603",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Slim Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "144924659",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Washed Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "174723904",
+    "category": "Bottoms",
+    "colour": "Red",
+    "type": "Straight Pants",
+    "publicPhoto": true
+  },
+  {
+    "id": "191334257",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Faded Denim",
+    "publicPhoto": true
+  },
+  {
+    "id": "178282024",
+    "category": "Bottoms",
+    "colour": "Black",
+    "type": "Washed Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "145359375",
+    "category": "Bottoms",
+    "colour": "Black",
+    "type": "Coated Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "114536216",
+    "category": "Bottoms",
+    "colour": "Black",
+    "type": "Slim Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "200032141",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Wide Leg Pants",
+    "publicPhoto": true
+  },
+  {
+    "id": "209705917",
+    "category": "Bottoms",
+    "colour": "Grey",
+    "type": "Culottes",
+    "publicPhoto": true
+  },
+  {
+    "id": "154217997",
+    "category": "Bottoms",
+    "colour": "Navy",
+    "type": "Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "153637817",
+    "category": "Bottoms",
+    "colour": "Burgundy",
+    "type": "Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "192746172",
+    "category": "Bottoms",
+    "brand": "Ichi",
+    "colour": "Black",
+    "type": "Floral Shorts",
+    "publicPhoto": true
+  },
+  {
+    "id": "107953895",
+    "category": "Bottoms",
+    "brand": "H&M",
+    "colour": "Blue",
+    "type": "Cuffed Shorts",
+    "publicPhoto": true
+  },
+  {
+    "id": "102685796",
+    "category": "Bottoms",
+    "colour": "Navy",
+    "type": "Shorts",
+    "publicPhoto": true
+  },
+  {
+    "id": "145309230",
+    "category": "Bottoms",
+    "colour": "Purple",
+    "type": "Check Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "213394612",
+    "category": "Bottoms",
+    "colour": "Navy",
+    "type": "Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "169803495",
+    "category": "Bottoms",
+    "colour": "Beige",
+    "type": "Straight Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "205809177",
+    "category": "Bottoms",
+    "colour": "Black",
+    "type": "Straight Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "203050280",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Washed Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "108189390",
+    "category": "Bottoms",
+    "brand": "Gina Tricot",
+    "colour": "Blue",
+    "type": "Cutoffs",
+    "publicPhoto": true
+  },
+  {
+    "id": "175463733",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Relaxed Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "87848700",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Denim Shorts",
+    "publicPhoto": true
+  },
+  {
+    "id": "102984085",
+    "category": "Bottoms",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Tailored Shorts",
+    "publicPhoto": true
+  },
+  {
+    "id": "171774700",
+    "category": "Bottoms",
+    "colour": "Black",
+    "type": "Culottes",
+    "publicPhoto": true
+  },
+  {
+    "id": "142895888",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Powder Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "95749570",
+    "category": "Skirts",
+    "colour": "Grey",
+    "type": "Fluted Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "176888663",
+    "category": "Skirts",
+    "colour": "Rust",
+    "type": "Print Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "180488878",
+    "category": "Skirts",
+    "brand": "Mango",
+    "colour": "Cream",
+    "type": "Button Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "190194364",
+    "category": "Skirts",
+    "colour": "Taupe",
+    "type": "Pleat Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "190587851",
+    "category": "Skirts",
+    "colour": "Olive",
+    "type": "Check Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "150905708",
+    "category": "Skirts",
+    "colour": "Rose",
+    "type": "Plaid Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "161330939",
+    "category": "Skirts",
+    "colour": "Grey",
+    "type": "Skater Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "204166795",
+    "category": "Bottoms",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Shorts",
+    "publicPhoto": true
+  },
+  {
+    "id": "203625336",
+    "category": "Skirts",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Circle Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "165889323",
+    "category": "Skirts",
+    "colour": "Brown",
+    "type": "Flared Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "163895484",
+    "category": "Skirts",
+    "brand": "H&M",
+    "colour": "Red",
+    "type": "Stripe Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "101750389",
+    "category": "Skirts",
+    "brand": "Amisu (New Yorker)",
+    "colour": "Black",
+    "type": "Plaid Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "208606851",
+    "category": "Skirts",
+    "brand": "Object",
+    "colour": "Black",
+    "type": "Lace Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "136760778",
+    "category": "Skirts",
+    "colour": "Black",
+    "type": "Button Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "209528183",
+    "category": "Skirts",
+    "colour": "Blue",
+    "type": "Pleated Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "62007333",
+    "category": "Skirts",
+    "brand": "Pieces",
+    "colour": "Black",
+    "type": "Denim Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "113460791",
+    "category": "Skirts",
+    "brand": "Isolde",
+    "colour": "Red",
+    "type": "Pencil Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "139466508",
+    "category": "Skirts",
+    "brand": "Esmara (Lidl)",
+    "colour": "Navy",
+    "type": "Striped Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "158802123",
+    "category": "Skirts",
+    "brand": "Filippa K",
+    "colour": "Mustard",
+    "type": "Pleated Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "132604735",
+    "category": "Skirts",
+    "colour": "Peach",
+    "type": "Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "190633380",
+    "category": "Skirts",
+    "brand": "Isolde",
+    "colour": "Black",
+    "type": "Coated Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "152007124",
+    "category": "Skirts",
+    "colour": "Burgundy",
+    "type": "Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "208346700",
+    "category": "Skirts",
+    "brand": "Lindex",
+    "colour": "Tan",
+    "type": "Flare Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "116783522",
+    "category": "Skirts",
+    "brand": "Kappahl",
+    "colour": "Black",
+    "type": "Tiered Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "99589405",
+    "category": "Skirts",
+    "colour": "Green",
+    "type": "Floral Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "33480740",
+    "category": "Dresses",
+    "colour": "Coral",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "123752554",
+    "category": "Dresses",
+    "colour": "Blue",
+    "type": "Denim Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "27329602",
+    "category": "Dresses",
+    "colour": "Teal",
+    "type": "Tie Waist Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "172431950",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Piped Shift",
+    "publicPhoto": true
+  },
+  {
+    "id": "210178352",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Red",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "210762637",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Grey",
+    "type": "Flared Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "34217818",
+    "category": "Dresses",
+    "brand": "Lindex",
+    "colour": "Red",
+    "type": "Shift",
+    "publicPhoto": true
+  },
+  {
+    "id": "204479330",
+    "category": "Dresses",
+    "colour": "Red",
+    "type": "Print Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "163499145",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Beige",
+    "type": "Ruffle Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "58862155",
+    "category": "Dresses",
+    "colour": "Blush",
+    "type": "Skater Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "167321576",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Wrap Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "65412208",
+    "category": "Dresses",
+    "colour": "Mint",
+    "type": "Belted Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "163499151",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Flare Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "185642095",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Green",
+    "type": "Wrap Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "187954497",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "200023058",
+    "category": "Dresses",
+    "colour": "Blue",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "206056749",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Navy",
+    "type": "Column Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "57001421",
+    "category": "Dresses",
+    "colour": "Taupe",
+    "type": "Cami Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "109463873",
+    "category": "Dresses",
+    "brand": "Lindex",
+    "colour": "Coral",
+    "type": "Belted Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "145262485",
+    "category": "Dresses",
+    "colour": "Teal",
+    "type": "Print Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "81452063",
+    "category": "Dresses",
+    "colour": "Purple",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "204716983",
+    "category": "Dresses",
+    "colour": "Red",
+    "type": "Printed Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "188408872",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Halter Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "178545734",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Lime",
+    "type": "Belted Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "142659125",
+    "category": "Dresses",
+    "colour": "Black",
+    "type": "Dotted Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "139117884",
+    "category": "Dresses",
+    "brand": "Ralph Lauren",
+    "colour": "Blue",
+    "type": "Denim Shirt Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "195838774",
+    "category": "Dresses",
+    "colour": "Olive",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "195293537",
+    "category": "Dresses",
+    "colour": "Pink",
+    "type": "Printed Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "199645735",
+    "category": "Dresses",
+    "brand": "Nelly",
+    "colour": "Rose",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "171070729",
+    "category": "Dresses",
+    "colour": "Blue",
+    "type": "Sleeveless Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "150099363",
+    "category": "Dresses",
+    "colour": "Black",
+    "type": "Long Sleeve Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "137934343",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Lace Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "164146039",
+    "category": "Dresses",
+    "colour": "Pink",
+    "type": "Wrap Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "51148387",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Belted Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "133112025",
+    "category": "Outerwear",
+    "colour": "Blue",
+    "type": "Denim Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "129568165",
+    "category": "Outerwear",
+    "colour": "Mustard",
+    "type": "Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "90948481",
+    "category": "Outerwear",
+    "colour": "Olive",
+    "type": "Print Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "183770395",
+    "category": "Outerwear",
+    "brand": "Lager 157",
+    "colour": "Black",
+    "type": "Hooded Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "116852560",
+    "category": "Outerwear",
+    "brand": "Inwear",
+    "colour": "Camel",
+    "type": "Belted Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "209178543",
+    "category": "Outerwear",
+    "colour": "Pink",
+    "type": "Floral Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "156381154",
+    "category": "Outerwear",
+    "colour": "Beige",
+    "type": "Trench",
+    "publicPhoto": true
+  },
+  {
+    "id": "155704835",
+    "category": "Outerwear",
+    "colour": "Rust",
+    "type": "Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "97839585",
+    "category": "Outerwear",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Biker Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "194777747",
+    "category": "Outerwear",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Fitted Blazer",
+    "publicPhoto": true
+  },
+  {
+    "id": "173936753",
+    "category": "Outerwear",
+    "brand": "H&M",
+    "colour": "Blue",
+    "type": "Denim Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "147670369",
+    "category": "Outerwear",
+    "colour": "Lime",
+    "type": "Blazer",
+    "publicPhoto": true
+  },
+  {
+    "id": "58453715",
+    "category": "Outerwear",
+    "colour": "Coral",
+    "type": "Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "170165031",
+    "category": "Outerwear",
+    "colour": "Black",
+    "type": "Wrap Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "195700816",
+    "category": "Outerwear",
+    "brand": "Cappuchini",
+    "colour": "Red",
+    "type": "Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "180179492",
+    "category": "Outerwear",
+    "brand": "Mckinley (Intersport)",
+    "colour": "Purple",
+    "type": "Zip Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "150521579",
+    "category": "Outerwear",
+    "colour": "Navy",
+    "type": "Belted Trench",
+    "publicPhoto": true
+  },
+  {
+    "id": "163951388",
+    "category": "Outerwear",
+    "brand": "Pull And Bear",
+    "colour": "Black",
+    "type": "Stripe Blazer",
+    "publicPhoto": true
+  },
+  {
+    "id": "169295225",
+    "category": "Outerwear",
+    "brand": "Levi'S",
+    "colour": "Navy",
+    "type": "Denim Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "184395613",
+    "category": "Outerwear",
+    "colour": "Red",
+    "type": "Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "160769776",
+    "category": "Outerwear",
+    "colour": "Blue",
+    "type": "Wrap Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "185171162",
+    "category": "Outerwear",
+    "colour": "Olive",
+    "type": "Trench",
+    "publicPhoto": true
+  },
+  {
+    "id": "109644290",
+    "category": "Outerwear",
+    "brand": "Kappahl",
+    "colour": "Black",
+    "type": "Longline Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "91227581",
+    "category": "Outerwear",
+    "colour": "Burgundy",
+    "type": "Hooded Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "210821459",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Blush",
+    "type": "Platform Heels",
+    "publicPhoto": true
+  },
+  {
+    "id": "138974860",
+    "category": "Shoes",
+    "colour": "Blue",
+    "type": "Ballet Flats",
+    "publicPhoto": true
+  },
+  {
+    "id": "173207348",
+    "category": "Shoes",
+    "colour": "Coral",
+    "type": "Sandals",
+    "publicPhoto": true
+  },
+  {
+    "id": "126885949",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Blue",
+    "type": "Strap Wedges",
+    "publicPhoto": true
+  },
+  {
+    "id": "192036816",
+    "category": "Shoes",
+    "colour": "Tan",
+    "type": "Lace Up Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "117715655",
+    "category": "Shoes",
+    "colour": "Tan",
+    "type": "Suede Loafers",
+    "publicPhoto": true
+  },
+  {
+    "id": "182839099",
+    "category": "Shoes",
+    "colour": "Pink",
+    "type": "Brogues",
+    "publicPhoto": true
+  },
+  {
+    "id": "106551922",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Ankle Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "202973654",
+    "category": "Shoes",
+    "colour": "Burgundy",
+    "type": "Peep Toes",
+    "publicPhoto": true
+  },
+  {
+    "id": "104112259",
+    "category": "Shoes",
+    "colour": "Burgundy",
+    "type": "Derbies",
+    "publicPhoto": true
+  },
+  {
+    "id": "188031592",
+    "category": "Shoes",
+    "colour": "Purple",
+    "type": "Chevron Heels",
+    "publicPhoto": true
+  },
+  {
+    "id": "206859204",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Black",
+    "type": "Platform Sandals",
+    "publicPhoto": true
+  },
+  {
+    "id": "208559447",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Orange",
+    "type": "Strap Wedges",
+    "publicPhoto": true
+  },
+  {
+    "id": "154110926",
+    "category": "Shoes",
+    "colour": "Gold",
+    "type": "Peep Toe Heels",
+    "publicPhoto": true
+  },
+  {
+    "id": "182637485",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Leather Loafers",
+    "publicPhoto": true
+  },
+  {
+    "id": "211516233",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "High Tops",
+    "publicPhoto": true
+  },
+  {
+    "id": "141930794",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Trainers",
+    "publicPhoto": true
+  },
+  {
+    "id": "200731161",
+    "category": "Shoes",
+    "colour": "Taupe",
+    "type": "Slip Ons",
+    "publicPhoto": true
+  },
+  {
+    "id": "185170254",
+    "category": "Shoes",
+    "colour": "Brown",
+    "type": "Ankle Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "191694216",
+    "category": "Shoes",
+    "colour": "Burgundy",
+    "type": "Lace Up Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "183118272",
+    "category": "Shoes",
+    "colour": "Tan",
+    "type": "Loafers",
+    "publicPhoto": true
+  },
+  {
+    "id": "188143886",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Chelsea Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "193692778",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Lace Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "122769827",
+    "category": "Shoes",
+    "colour": "Red",
+    "type": "Slingbacks",
+    "publicPhoto": true
+  },
+  {
+    "id": "201080380",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Lace Up Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "65962428",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Ballet Flats",
+    "publicPhoto": true
+  },
+  {
+    "id": "210499367",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Blue",
+    "type": "Pumps",
+    "publicPhoto": true
+  },
+  {
+    "id": "200766005",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Beige",
+    "type": "Pumps",
+    "publicPhoto": true
+  },
+  {
+    "id": "90206666",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Black",
+    "type": "Cutout Boots",
+    "publicPhoto": true
+  },
+  {
+    "id": "202281210",
+    "category": "Shoes",
+    "colour": "Blue",
+    "type": "Sneakers",
+    "publicPhoto": true
+  },
+  {
+    "id": "210218378",
+    "category": "Bags",
+    "brand": "Kate Spade",
+    "colour": "Mint",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "163016681",
+    "category": "Bags",
+    "colour": "Purple",
+    "type": "Shoulder Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "205339672",
+    "category": "Bags",
+    "colour": "Brown",
+    "type": "Box Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "123001343",
+    "category": "Bags",
+    "colour": "Rose",
+    "type": "Drawstring Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "165671081",
+    "category": "Bags",
+    "colour": "Red",
+    "type": "Check Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "110852822",
+    "category": "Bags",
+    "colour": "Tan",
+    "type": "Hobo Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "146609597",
+    "category": "Bags",
+    "colour": "Olive",
+    "type": "Satchel",
+    "publicPhoto": true
+  },
+  {
+    "id": "185871720",
+    "category": "Bags",
+    "colour": "Tan",
+    "type": "Woven Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "102064055",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Shopper",
+    "publicPhoto": true
+  },
+  {
+    "id": "188846170",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Backpack",
+    "publicPhoto": true
+  },
+  {
+    "id": "181827091",
+    "category": "Bags",
+    "colour": "Pink",
+    "type": "Circle Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "125548148",
+    "category": "Bags",
+    "colour": "Yellow",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "136442549",
+    "category": "Bags",
+    "colour": "Brown",
+    "type": "Crossbody",
+    "publicPhoto": true
+  },
+  {
+    "id": "79539042",
+    "category": "Bags",
+    "colour": "Pink",
+    "type": "Floral Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "90410277",
+    "category": "Bags",
+    "colour": "Brown",
+    "type": "Shoulder Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "138383384",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "160956821",
+    "category": "Bags",
+    "colour": "Brown",
+    "type": "Woven Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "213822372",
+    "category": "Bags",
+    "colour": "Red",
+    "type": "Mini Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "201099821",
+    "category": "Bags",
+    "colour": "Blush",
+    "type": "Print Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "182896108",
+    "category": "Bags",
+    "colour": "Burgundy",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "89529581",
+    "category": "Bags",
+    "colour": "Blue",
+    "type": "Print Shopper",
+    "publicPhoto": true
+  },
+  {
+    "id": "202727608",
+    "category": "Bags",
+    "colour": "Pink",
+    "type": "Print Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "149638695",
+    "category": "Bags",
+    "colour": "Blush",
+    "type": "Clutch",
+    "publicPhoto": true
+  },
+  {
+    "id": "172717913",
+    "category": "Bags",
+    "colour": "Burgundy",
+    "type": "Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "159934784",
+    "category": "Bags",
+    "colour": "Green",
+    "type": "Satchel",
+    "publicPhoto": true
+  },
+  {
+    "id": "180237037",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Shoulder Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "210407759",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Ring Handle",
+    "publicPhoto": true
+  },
+  {
+    "id": "192577471",
+    "category": "Jewellery",
+    "colour": "Blue",
+    "type": "Drop Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "210250300",
+    "category": "Jewellery",
+    "colour": "Silver",
+    "type": "Flower Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "175932877",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Disc Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "187989190",
+    "category": "Jewellery",
+    "colour": "Blue",
+    "type": "Swirl Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "196549068",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Red Drops",
+    "publicPhoto": true
+  },
+  {
+    "id": "201937208",
+    "category": "Jewellery",
+    "colour": "Black",
+    "type": "Braided Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "180692132",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Chandelier Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "134253066",
+    "category": "Jewellery",
+    "colour": "Pink",
+    "type": "Floral Bangle",
+    "publicPhoto": true
+  },
+  {
+    "id": "194298011",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Cuff",
+    "publicPhoto": true
+  },
+  {
+    "id": "117947244",
+    "category": "Jewellery",
+    "colour": "White",
+    "type": "Bead Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "60080357",
+    "category": "Jewellery",
+    "colour": "Burgundy",
+    "type": "Bangles",
+    "publicPhoto": true
+  },
+  {
+    "id": "191221128",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Chain Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "177475066",
+    "category": "Jewellery",
+    "colour": "Blue",
+    "type": "Stone Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "200812389",
+    "category": "Jewellery",
+    "colour": "Red",
+    "type": "Bead Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "127356026",
+    "category": "Jewellery",
+    "colour": "Mint",
+    "type": "Cuff",
+    "publicPhoto": true
+  },
+  {
+    "id": "214795984",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Linked Drops",
+    "publicPhoto": true
+  },
+  {
+    "id": "103583076",
+    "category": "Jewellery",
+    "colour": "Bronze",
+    "type": "Sculpted Cuff",
+    "publicPhoto": true
+  },
+  {
+    "id": "134837326",
+    "category": "Jewellery",
+    "colour": "Teal",
+    "type": "Drop Earring",
+    "publicPhoto": true
+  },
+  {
+    "id": "213768886",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Bead Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "195530979",
+    "category": "Jewellery",
+    "colour": "Silver",
+    "type": "Link Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "141150150",
+    "category": "Jewellery",
+    "colour": "Blue",
+    "type": "Multicolour Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "208609592",
+    "category": "Jewellery",
+    "colour": "Tan",
+    "type": "Hoops",
+    "publicPhoto": true
+  },
+  {
+    "id": "211593211",
+    "category": "Jewellery",
+    "colour": "Green",
+    "type": "Drop Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "201298211",
+    "category": "Jewellery",
+    "colour": "Silver",
+    "type": "Chandelier Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "209825984",
+    "category": "Accessories",
+    "colour": "Brown",
+    "type": "Round Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "205588792",
+    "category": "Accessories",
+    "colour": "Brown",
+    "type": "Cat Eye Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "169023661",
+    "category": "Accessories",
+    "colour": "Blue",
+    "type": "Scarf",
+    "publicPhoto": true
+  },
+  {
+    "id": "197633333",
+    "category": "Accessories",
+    "colour": "Silver",
+    "type": "Watch",
+    "publicPhoto": true
+  },
+  {
+    "id": "202601817",
+    "category": "Accessories",
+    "colour": "Red",
+    "type": "Dial Watch",
+    "publicPhoto": true
+  },
+  {
+    "id": "63592786",
+    "category": "Accessories",
+    "colour": "Burgundy",
+    "type": "Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "200719835",
+    "category": "Accessories",
+    "colour": "Black",
+    "type": "Oval Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "137536693",
+    "category": "Accessories",
+    "colour": "Blue",
+    "type": "Mirrored Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "207306589",
+    "category": "Accessories",
+    "colour": "Orange",
+    "type": "Retro Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "77198869",
+    "category": "Accessories",
+    "colour": "Black",
+    "type": "Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "195614687",
+    "category": "Accessories",
+    "colour": "Blue",
+    "type": "Baseball Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "213682293",
+    "category": "Accessories",
+    "colour": "Black",
+    "type": "Square Frames",
+    "publicPhoto": true
+  },
+  {
+    "id": "40341472",
+    "category": "Accessories",
+    "colour": "Green",
+    "type": "Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "42892859",
+    "category": "Accessories",
+    "colour": "White",
+    "type": "Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "97434400",
+    "category": "Accessories",
+    "colour": "Brown",
+    "type": "Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "65593064",
+    "category": "Accessories",
+    "colour": "Navy",
+    "type": "Peaked Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "210384179",
+    "category": "Accessories",
+    "colour": "Pink",
+    "type": "Print Scarf",
+    "publicPhoto": true
+  },
+  {
+    "id": "211326829",
+    "category": "Accessories",
+    "brand": "Ralph Lauren",
+    "colour": "Tan",
+    "type": "Scarf",
+    "publicPhoto": true
+  },
+  {
+    "id": "198087512",
+    "category": "Accessories",
+    "colour": "Brown",
+    "type": "Strap Watch",
+    "publicPhoto": true
+  },
+  {
+    "id": "154932309",
+    "category": "Accessories",
+    "colour": "Rose",
+    "type": "Watch",
+    "publicPhoto": true
+  },
+  {
+    "id": "110804480",
+    "category": "Accessories",
+    "colour": "Blue",
+    "type": "Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "110198737",
+    "category": "Dresses",
+    "colour": "Rose",
+    "type": "Button Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "166106900",
+    "category": "Dresses",
+    "colour": "Cream",
+    "type": "Lace Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "185155664",
+    "category": "Tops",
+    "brand": "Tutti frutti",
+    "colour": "Black",
+    "type": "Argyle Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "208066336",
+    "category": "Tops",
+    "colour": "Red",
+    "type": "Print Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "8877997",
+    "category": "Bags",
+    "colour": "Plum",
+    "type": "Shoulder Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "201903768",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Top Handle",
+    "publicPhoto": true
+  },
+  {
+    "id": "109807112",
+    "category": "Outerwear",
+    "colour": "Blush",
+    "type": "Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "118860917",
+    "category": "Accessories",
+    "colour": "Blue",
+    "type": "Shield Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "209964516",
+    "category": "Accessories",
+    "colour": "Black",
+    "type": "Round Frames",
+    "publicPhoto": true
+  },
+  {
+    "id": "118333394",
+    "category": "Dresses",
+    "colour": "Black",
+    "type": "Fan Pleat Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "177498728",
+    "category": "Dresses",
+    "colour": "Blue",
+    "type": "Gathered Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "73926443",
+    "category": "Dresses",
+    "brand": "Vila",
+    "colour": "Lilac",
+    "type": "Skater Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "205846629",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Fitted Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "146254590",
+    "category": "Dresses",
+    "brand": "Polarn Och Pyret",
+    "colour": "Yellow",
+    "type": "Sleeveless Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "155044630",
+    "category": "Tops",
+    "colour": "Pink",
+    "type": "Hoodie",
+    "publicPhoto": true
+  },
+  {
+    "id": "204304239",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Graphic Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "188526151",
+    "category": "Skirts",
+    "brand": "Gudrun Sjödén",
+    "colour": "Mustard",
+    "type": "Pencil Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "186690759",
+    "category": "Skirts",
+    "brand": "Lindex",
+    "colour": "Black",
+    "type": "Slit Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "170994388",
+    "category": "Bottoms",
+    "colour": "Olive",
+    "type": "Shorts",
+    "publicPhoto": true
+  },
+  {
+    "id": "174131198",
+    "category": "Skirts",
+    "colour": "Pink",
+    "type": "Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "207283376",
+    "category": "Bags",
+    "colour": "Red",
+    "type": "Pattern Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "166425655",
+    "category": "Bags",
+    "colour": "Pink",
+    "type": "Print Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "145003999",
+    "category": "Outerwear",
+    "colour": "Burgundy",
+    "type": "Biker Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "162032423",
+    "category": "Outerwear",
+    "brand": "Filippa K",
+    "colour": "Black",
+    "type": "Short Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "181884552",
+    "category": "Outerwear",
+    "colour": "Blue",
+    "type": "Cropped Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "63099395",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Heels",
+    "publicPhoto": true
+  },
+  {
+    "id": "203142653",
+    "category": "Bags",
+    "brand": "Versace",
+    "colour": "Red",
+    "type": "Satchel",
+    "publicPhoto": true
+  },
+  {
+    "id": "180070461",
+    "category": "Accessories",
+    "colour": "Gold",
+    "type": "Aviators",
+    "publicPhoto": true
+  },
+  {
+    "id": "153897048",
+    "category": "Bags",
+    "colour": "Cream",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "126599725",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Black",
+    "type": "Platform Wedges",
+    "publicPhoto": true
+  },
+  {
+    "id": "190383850",
+    "category": "Bags",
+    "brand": "Coach",
+    "colour": "Taupe",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "156293593",
+    "category": "Bags",
+    "brand": "Chanel",
+    "colour": "Cream",
+    "type": "Flap",
+    "publicPhoto": true
+  },
+  {
+    "id": "211533716",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Chain Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "195319430",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Frame Clutch",
+    "publicPhoto": true
+  },
+  {
+    "id": "202252504",
+    "category": "Bags",
+    "colour": "Blush",
+    "type": "Round Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "91690080",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Satchel",
+    "publicPhoto": true
+  },
+  {
+    "id": "201408317",
+    "category": "Outerwear",
+    "brand": "Holly And Whyte (Lindex)",
+    "colour": "Red",
+    "type": "Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "168624040",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Slingbacks",
+    "publicPhoto": true
+  },
+  {
+    "id": "206881653",
+    "category": "Jewellery",
+    "colour": "Gold",
+    "type": "Knot Studs",
+    "publicPhoto": true
+  },
+  {
+    "id": "208636010",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Mint",
+    "type": "Blouse",
+    "publicPhoto": true
+  },
+  {
+    "id": "214102121",
+    "category": "Jewellery",
+    "colour": "Pink",
+    "type": "Bead Drops",
+    "publicPhoto": true
+  },
+  {
+    "id": "206872730",
+    "category": "Tops",
+    "colour": "Red",
+    "type": "Hoodie",
+    "publicPhoto": true
+  },
+  {
+    "id": "176835335",
+    "category": "Accessories",
+    "colour": "Olive",
+    "type": "Flat Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "184277669",
+    "category": "Bags",
+    "brand": "Versace",
+    "colour": "Yellow",
+    "type": "Box Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "182869137",
+    "category": "Bags",
+    "colour": "Grey",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "155332180",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Structured Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "51890623",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Lilac",
+    "type": "Halter",
+    "publicPhoto": true
+  },
+  {
+    "id": "194650313",
+    "category": "Dresses",
+    "brand": "H&M",
+    "colour": "Cream",
+    "type": "Slip Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "130312254",
+    "category": "Bottoms",
+    "colour": "Black",
+    "type": "Slim Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "191430068",
+    "category": "Skirts",
+    "colour": "Black",
+    "type": "Flounce Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "211550266",
+    "category": "Shoes",
+    "colour": "Blue",
+    "type": "High Tops",
+    "publicPhoto": true
+  },
+  {
+    "id": "196297598",
+    "category": "Outerwear",
+    "colour": "Beige",
+    "type": "Trench",
+    "publicPhoto": true
+  },
+  {
+    "id": "158206226",
+    "category": "Shoes",
+    "brand": "Michael Kors",
+    "colour": "Blush",
+    "type": "Wedges",
+    "publicPhoto": true
+  },
+  {
+    "id": "181901532",
+    "category": "Dresses",
+    "brand": "Zara",
+    "colour": "Black",
+    "type": "Tie Waist Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "156102554",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Sweatshirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "177633712",
+    "category": "Dresses",
+    "brand": "Isolde",
+    "colour": "Black",
+    "type": "Button Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "79439903",
+    "category": "Outerwear",
+    "brand": "Everest",
+    "colour": "Navy",
+    "type": "Zip Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "110638562",
+    "category": "Outerwear",
+    "colour": "Black",
+    "type": "Biker Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "190151004",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Lace Flats",
+    "publicPhoto": true
+  },
+  {
+    "id": "178833217",
+    "category": "Skirts",
+    "colour": "Blush",
+    "type": "Fluted Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "196860975",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Polo",
+    "publicPhoto": true
+  },
+  {
+    "id": "201122313",
+    "category": "Tops",
+    "colour": "Cream",
+    "type": "Cable Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "66134825",
+    "category": "Outerwear",
+    "brand": "Holly And Whyte (Lindex)",
+    "colour": "Navy",
+    "type": "Tailored Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "195255159",
+    "category": "Bottoms",
+    "colour": "Black",
+    "type": "Tailored Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "192980353",
+    "category": "Skirts",
+    "brand": "Lindex",
+    "colour": "Tan",
+    "type": "Zip Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "159115018",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "201771206",
+    "category": "Tops",
+    "colour": "Pink",
+    "type": "Check Halter",
+    "publicPhoto": true
+  },
+  {
+    "id": "3105593",
+    "category": "Outerwear",
+    "colour": "Beige",
+    "type": "Textured Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "207948067",
+    "category": "Jewellery",
+    "colour": "White",
+    "type": "Twisted Hoops",
+    "publicPhoto": true
+  },
+  {
+    "id": "83142233",
+    "category": "Jewellery",
+    "colour": "Silver",
+    "type": "Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "169857889",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Cream",
+    "type": "Button Cardigan",
+    "publicPhoto": true
+  },
+  {
+    "id": "204397070",
+    "category": "Shoes",
+    "colour": "Burgundy",
+    "type": "Trainers",
+    "publicPhoto": true
+  },
+  {
+    "id": "201150987",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Dress Shoes",
+    "publicPhoto": true
+  },
+  {
+    "id": "170339447",
+    "category": "Shoes",
+    "brand": "Adidas",
+    "colour": "White",
+    "type": "Low Tops",
+    "publicPhoto": true
+  },
+  {
+    "id": "197543528",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "High Tops",
+    "publicPhoto": true
+  },
+  {
+    "id": "207931588",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Canvas Sneakers",
+    "publicPhoto": true
+  },
+  {
+    "id": "200787851",
+    "category": "Dresses",
+    "brand": "Ellos",
+    "colour": "Black",
+    "type": "Layered Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "192413405",
+    "category": "Skirts",
+    "brand": "Edc (Esprit De Corps)",
+    "colour": "Blue",
+    "type": "Button Denim Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "206241103",
+    "category": "Skirts",
+    "brand": "Edc (Esprit De Corps)",
+    "colour": "Blue",
+    "type": "Denim Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "202382718",
+    "category": "Outerwear",
+    "colour": "Blue",
+    "type": "Washed Denim Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "206021716",
+    "category": "Accessories",
+    "colour": "Red",
+    "type": "Cord Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "196434381",
+    "category": "Accessories",
+    "colour": "Green",
+    "type": "Bead Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "133726502",
+    "category": "Accessories",
+    "colour": "Black",
+    "type": "Strap Watch",
+    "publicPhoto": true
+  },
+  {
+    "id": "170127991",
+    "category": "Accessories",
+    "colour": "Brown",
+    "type": "Watch",
+    "publicPhoto": true
+  },
+  {
+    "id": "193631873",
+    "category": "Bags",
+    "colour": "Tan",
+    "type": "Belt Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "195858542",
+    "category": "Bags",
+    "colour": "Red",
+    "type": "Check Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "62387963",
+    "category": "Bags",
+    "colour": "Black",
+    "type": "Stripe Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "161308346",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "White",
+    "type": "Striped Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "200292951",
+    "category": "Tops",
+    "brand": "Monki",
+    "colour": "Black",
+    "type": "Blouse",
+    "publicPhoto": true
+  },
+  {
+    "id": "204299276",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Square Neck Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "161268705",
+    "category": "Shoes",
+    "colour": "Pink",
+    "type": "Pumps",
+    "publicPhoto": true
+  },
+  {
+    "id": "197926012",
+    "category": "Shoes",
+    "colour": "Red",
+    "type": "Bow Flats",
+    "publicPhoto": true
+  },
+  {
+    "id": "194295106",
+    "category": "Shoes",
+    "colour": "Grey",
+    "type": "Bow Flats",
+    "publicPhoto": true
+  },
+  {
+    "id": "123855980",
+    "category": "Tops",
+    "colour": "Navy",
+    "type": "Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "131276854",
+    "category": "Dresses",
+    "brand": "MONKI",
+    "colour": "Olive",
+    "type": "Patterned Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "178007139",
+    "category": "Dresses",
+    "colour": "Blue",
+    "type": "Ruffle Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "195409819",
+    "category": "Dresses",
+    "colour": "Cream",
+    "type": "Patterned Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "191737008",
+    "category": "Tops",
+    "colour": "Grey",
+    "type": "Hoodie",
+    "publicPhoto": true
+  },
+  {
+    "id": "184383785",
+    "category": "Tops",
+    "brand": "H&M",
+    "colour": "Blue",
+    "type": "Cropped Hoodie",
+    "publicPhoto": true
+  },
+  {
+    "id": "211462903",
+    "category": "Shoes",
+    "colour": "Black",
+    "type": "Runners",
+    "publicPhoto": true
+  },
+  {
+    "id": "193517857",
+    "category": "Bottoms",
+    "colour": "Blue",
+    "type": "Straight Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "199313487",
+    "category": "Accessories",
+    "colour": "Red",
+    "type": "Cap",
+    "publicPhoto": true
+  },
+  {
+    "id": "114616951",
+    "category": "Outerwear",
+    "brand": "Logg (H&M)",
+    "colour": "Black",
+    "type": "Zip Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "22762048",
+    "category": "Bags",
+    "colour": "Green",
+    "type": "Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "212557975",
+    "category": "Tops",
+    "aesthetic": "Modern Indo-Western",
+    "brand": "Gina Tricot",
+    "colour": "Cream",
+    "type": "Chain Print Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "105946044",
+    "category": "Indian wear",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Green",
+    "type": "Colourblock Saree",
+    "publicPhoto": true
+  },
+  {
+    "id": "58093288",
+    "category": "Skirts",
+    "aesthetic": "Modern Indo-Western",
+    "brand": "Mingeljeans",
+    "colour": "Burgundy",
+    "type": "Zip Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "117261170",
+    "category": "Accessories",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Gold",
+    "type": "Tant Sari Drape",
+    "publicPhoto": true
+  },
+  {
+    "id": "180986188",
+    "category": "Jewellery",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Gold",
+    "type": "Drops",
+    "publicPhoto": true
+  },
+  {
+    "id": "4492227",
+    "category": "Jewellery",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Gold",
+    "type": "Colour Bangles",
+    "publicPhoto": true
+  },
+  {
+    "id": "148713190",
+    "category": "Jewellery",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Turquoise",
+    "type": "Bead Bracelets",
+    "publicPhoto": true
+  },
+  {
+    "id": "209698073",
+    "category": "Tops",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "White",
+    "type": "Embroidered Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "148820118",
+    "category": "Dresses",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Brown",
+    "type": "Stripe Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "143623820",
+    "category": "Bottoms",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Black",
+    "type": "Wide Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "45248559",
+    "category": "Jewellery",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Gold",
+    "type": "Twisted Cuff",
+    "publicPhoto": true
+  },
+  {
+    "id": "124191598",
+    "category": "Jewellery",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Silver",
+    "type": "Stone Cuff",
+    "publicPhoto": true
+  },
+  {
+    "id": "204772946",
+    "category": "Skirts",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Red",
+    "type": "Pleated Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "157414377",
+    "category": "Tops",
+    "aesthetic": "Modern Indo-Western",
+    "brand": "H&M",
+    "colour": "Gold",
+    "type": "Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "193558467",
+    "category": "Bottoms",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Green",
+    "type": "Wide Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "145798248",
+    "category": "Skirts",
+    "aesthetic": "Dark Academia",
+    "brand": "Hamton Republic (Kappahl)",
+    "colour": "Green",
+    "type": "Plaid Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "109042133",
+    "category": "Skirts",
+    "aesthetic": "Dark Academia",
+    "brand": "H&M",
+    "colour": "Tan",
+    "type": "Check Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "146367553",
+    "category": "Skirts",
+    "aesthetic": "Dark Academia",
+    "colour": "Grey",
+    "type": "Check Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "143095719",
+    "category": "Outerwear",
+    "aesthetic": "Dark Academia",
+    "brand": "Lindex",
+    "colour": "Beige",
+    "type": "Textured Blazer",
+    "publicPhoto": true
+  },
+  {
+    "id": "123666257",
+    "category": "Outerwear",
+    "aesthetic": "Dark Academia",
+    "brand": "Brandtex",
+    "colour": "Navy",
+    "type": "Plaid Blazer",
+    "publicPhoto": true
+  },
+  {
+    "id": "112942866",
+    "category": "Skirts",
+    "aesthetic": "Dark Academia",
+    "colour": "Olive",
+    "type": "Pencil Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "112860122",
+    "category": "Tops",
+    "aesthetic": "Dark Academia",
+    "brand": "H&M",
+    "colour": "Camel",
+    "type": "Turtleneck",
+    "publicPhoto": true
+  },
+  {
+    "id": "146383557",
+    "category": "Shoes",
+    "aesthetic": "Dark Academia",
+    "colour": "Black",
+    "type": "Oxfords",
+    "publicPhoto": true
+  },
+  {
+    "id": "107779815",
+    "category": "Shoes",
+    "aesthetic": "Dark Academia",
+    "colour": "White",
+    "type": "Trainers",
+    "publicPhoto": true
+  },
+  {
+    "id": "190567270",
+    "category": "Tops",
+    "aesthetic": "Dark Academia",
+    "brand": "Mexx",
+    "colour": "Burgundy",
+    "type": "Turtleneck",
+    "publicPhoto": true
+  },
+  {
+    "id": "146279386",
+    "category": "Skirts",
+    "aesthetic": "Dark Academia",
+    "colour": "Olive",
+    "type": "Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "186420057",
+    "category": "Bottoms",
+    "aesthetic": "Dark Academia",
+    "colour": "Grey",
+    "type": "Check Trousers",
+    "publicPhoto": true
+  },
+  {
+    "id": "205258406",
+    "category": "Skirts",
+    "aesthetic": "Dark Academia",
+    "brand": "H&M",
+    "colour": "Grey",
+    "type": "Check Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "121392647",
+    "category": "Shoes",
+    "aesthetic": "Dark Academia",
+    "colour": "Black",
+    "type": "Lace Ups",
+    "publicPhoto": true
+  },
+  {
+    "id": "195934744",
+    "category": "Tops",
+    "aesthetic": "Y2K",
+    "colour": "Black",
+    "type": "Zip Hoodie",
+    "publicPhoto": true
+  },
+  {
+    "id": "60599918",
+    "category": "Bottoms",
+    "aesthetic": "Y2K",
+    "colour": "Navy",
+    "type": "Jeans",
+    "publicPhoto": true
+  },
+  {
+    "id": "211224378",
+    "category": "Tops",
+    "aesthetic": "Y2K",
+    "brand": "Gina Tricot",
+    "colour": "Lilac",
+    "type": "Stripe Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "163506447",
+    "category": "Tops",
+    "aesthetic": "Y2K",
+    "colour": "Blue",
+    "type": "Pale Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "161590332",
+    "category": "Skirts",
+    "aesthetic": "Y2K",
+    "brand": "Gina Tricot",
+    "colour": "Blue",
+    "type": "Panel Denim Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "150417053",
+    "category": "Bags",
+    "aesthetic": "Y2K",
+    "colour": "Grey",
+    "type": "Chain Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "60970379",
+    "category": "Bags",
+    "aesthetic": "Y2K",
+    "colour": "Tan",
+    "type": "Shoulder Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "95310786",
+    "category": "Bags",
+    "aesthetic": "Y2K",
+    "colour": "Silver",
+    "type": "Shoulder Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "198270464",
+    "category": "Accessories",
+    "aesthetic": "Y2K",
+    "colour": "Purple",
+    "type": "Gradient Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "200787544",
+    "category": "Tops",
+    "aesthetic": "Y2K",
+    "colour": "White",
+    "type": "Graphic Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "176292188",
+    "category": "Tops",
+    "aesthetic": "Y2K",
+    "colour": "Blue",
+    "type": "Stripe Tee",
+    "publicPhoto": true
+  },
+  {
+    "id": "185720936",
+    "category": "Shoes",
+    "aesthetic": "Y2K",
+    "brand": "Puma",
+    "colour": "White",
+    "type": "Sneakers",
+    "publicPhoto": true
+  },
+  {
+    "id": "201847721",
+    "category": "Shoes",
+    "aesthetic": "Y2K",
+    "colour": "Pink",
+    "type": "Flower Sneakers",
+    "publicPhoto": true
+  },
+  {
+    "id": "48367176",
+    "category": "Accessories",
+    "aesthetic": "Y2K",
+    "colour": "Silver",
+    "type": "Watch",
+    "publicPhoto": true
+  },
+  {
+    "id": "161556796",
+    "category": "Skirts",
+    "aesthetic": "Y2K",
+    "colour": "Blue",
+    "type": "Faded Denim Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "201969145",
+    "category": "Tops",
+    "aesthetic": "Baddie",
+    "brand": "Adidas",
+    "colour": "Pink",
+    "type": "Floral Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "76602079",
+    "category": "Tops",
+    "aesthetic": "Baddie",
+    "brand": "Bershka (Zara)",
+    "colour": "Brown",
+    "type": "Cami",
+    "publicPhoto": true
+  },
+  {
+    "id": "208473169",
+    "category": "Dresses",
+    "aesthetic": "Baddie",
+    "colour": "Pink",
+    "type": "Fitted Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "146851776",
+    "category": "Skirts",
+    "aesthetic": "Baddie",
+    "brand": "Zara",
+    "colour": "Black",
+    "type": "Coated Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "62879354",
+    "category": "Jewellery",
+    "aesthetic": "Baddie",
+    "colour": "White",
+    "type": "Hoops",
+    "publicPhoto": true
+  },
+  {
+    "id": "193421844",
+    "category": "Accessories",
+    "aesthetic": "Baddie",
+    "colour": "Brown",
+    "type": "Aviator Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "97375211",
+    "category": "Accessories",
+    "aesthetic": "Baddie",
+    "colour": "Black",
+    "type": "Gradient Shades",
+    "publicPhoto": true
+  },
+  {
+    "id": "164132881",
+    "category": "Outerwear",
+    "aesthetic": "Baddie",
+    "colour": "Gold",
+    "type": "Zip Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "171227152",
+    "category": "Shoes",
+    "aesthetic": "Baddie",
+    "colour": "Pink",
+    "type": "Platform Heels",
+    "publicPhoto": true
+  },
+  {
+    "id": "172318461",
+    "category": "Tops",
+    "aesthetic": "Soft Girl",
+    "colour": "Blue",
+    "type": "Print Cami",
+    "publicPhoto": true
+  },
+  {
+    "id": "129178271",
+    "category": "Dresses",
+    "aesthetic": "Soft Girl",
+    "brand": "KappAhl",
+    "colour": "Black",
+    "type": "Floral Dress",
+    "publicPhoto": true
+  },
+  {
+    "id": "214553789",
+    "category": "Skirts",
+    "aesthetic": "Soft Girl",
+    "colour": "Lilac",
+    "type": "Flare Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "142562554",
+    "category": "Skirts",
+    "aesthetic": "Soft Girl",
+    "brand": "Stockhlm",
+    "colour": "Cream",
+    "type": "Pleated Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "147457591",
+    "category": "Skirts",
+    "aesthetic": "Soft Girl",
+    "colour": "Grey",
+    "type": "Textured Skirt",
+    "publicPhoto": true
+  },
+  {
+    "id": "186042868",
+    "category": "Shoes",
+    "aesthetic": "Soft Girl",
+    "colour": "Black",
+    "type": "Buckle Shoes",
+    "publicPhoto": true
+  },
+  {
+    "id": "177148082",
+    "category": "Shoes",
+    "aesthetic": "Soft Girl",
+    "colour": "Black",
+    "type": "Strap Shoes",
+    "publicPhoto": true
+  },
+  {
+    "id": "66884341",
+    "category": "Outerwear",
+    "aesthetic": "Soft Girl",
+    "colour": "Grey",
+    "type": "Cropped Cardigan",
+    "publicPhoto": true
+  },
+  {
+    "id": "215401813",
+    "category": "Jewellery",
+    "aesthetic": "Soft Girl",
+    "colour": "Blue",
+    "type": "Bird Earrings",
+    "publicPhoto": true
+  },
+  {
+    "id": "212332421",
+    "category": "Accessories",
+    "aesthetic": "Soft Girl",
+    "colour": "Pink",
+    "type": "Silver Bracelet",
+    "publicPhoto": true
+  },
+  {
+    "id": "205509296",
+    "category": "Bags",
+    "aesthetic": "Soft Girl",
+    "colour": "Brown",
+    "type": "Envelope Clutch",
+    "publicPhoto": true
+  },
+  {
+    "id": "208002141",
+    "category": "Bags",
+    "aesthetic": "Soft Girl",
+    "colour": "Pink",
+    "type": "Print Shopper",
+    "publicPhoto": true
+  },
+  {
+    "id": "95466100",
+    "category": "Bottoms",
+    "aesthetic": "Baddie",
+    "colour": "Grey",
+    "type": "Camo Pants",
+    "publicPhoto": true
+  },
+  {
+    "id": "214637908",
+    "category": "Bottoms",
+    "aesthetic": "Baddie",
+    "colour": "Navy",
+    "type": "Cargos",
+    "publicPhoto": true
+  },
+  {
+    "id": "188244558",
+    "category": "Tops",
+    "aesthetic": "Baddie",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Cropped Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "135183999",
+    "category": "Tops",
+    "aesthetic": "Baddie",
+    "brand": "H&M",
+    "colour": "Black",
+    "type": "Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "110925012",
+    "category": "Tops",
+    "aesthetic": "Baddie",
+    "brand": "Hamton Republic (Kappahl)",
+    "colour": "Navy",
+    "type": "Halter Tank",
+    "publicPhoto": true
+  },
+  {
+    "id": "141600638",
+    "category": "Shoes",
+    "aesthetic": "Baddie",
+    "brand": "Michael Kors",
+    "colour": "Black",
+    "type": "Lace Up Heels",
+    "publicPhoto": true
+  },
+  {
+    "id": "148265790",
+    "category": "Shoes",
+    "aesthetic": "Baddie",
+    "colour": "Black",
+    "type": "Tall Boot",
+    "publicPhoto": true
+  },
+  {
+    "id": "183351333",
+    "category": "Tops",
+    "aesthetic": "Baddie",
+    "brand": "Gina Tricot",
+    "colour": "Black",
+    "type": "Long Sleeve Top",
+    "publicPhoto": true
+  },
+  {
+    "id": "166196747",
+    "category": "Bags",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Green",
+    "type": "Pattern Tote",
+    "publicPhoto": true
+  },
+  {
+    "id": "172110259",
+    "category": "Bags",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Gold",
+    "type": "Triangle Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "206667398",
+    "category": "Bags",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Orange",
+    "type": "Pattern Bag",
+    "publicPhoto": true
+  },
+  {
+    "id": "29203392",
+    "category": "Outerwear",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Beige",
+    "type": "Pattern Coat",
+    "publicPhoto": true
+  },
+  {
+    "id": "78098096",
+    "category": "Outerwear",
+    "aesthetic": "Modern Indo-Western",
+    "brand": "Rut & Circle",
+    "colour": "Black",
+    "type": "Pattern Jacket",
+    "publicPhoto": true
+  },
+  {
+    "id": "209561401",
+    "category": "Shoes",
+    "aesthetic": "Modern Indo-Western",
+    "colour": "Silver",
+    "type": "Heels",
+    "publicPhoto": true
+  },
+  {
+    "id": "133809586",
+    "category": "Shoes",
+    "aesthetic": "Soft Girl",
+    "brand": "Michael Kors",
+    "colour": "Coral",
+    "type": "Wedges",
+    "publicPhoto": true
+  },
+  {
+    "id": "162383897",
+    "category": "Outerwear",
+    "aesthetic": "Soft Girl",
+    "colour": "Pink",
+    "type": "Floral Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "88998065",
+    "category": "Tops",
+    "aesthetic": "Soft Girl",
+    "brand": "Lager 157",
+    "colour": "Peach",
+    "type": "Knit",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000436",
+    "category": "Tops",
+    "colour": "White",
+    "type": "Ribbon Blouse",
+    "brand": "Zara",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000437",
+    "category": "Tops",
+    "colour": "White",
+    "type": "Red Embroidered Blouse",
+    "brand": "Missing",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000438",
+    "category": "Tops",
+    "colour": "Peach",
+    "type": "Halter",
+    "brand": "Lacoste",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000439",
+    "category": "Tops",
+    "colour": "Navy",
+    "type": "Breton Knit",
+    "brand": "Not in the list",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000440",
+    "category": "Outerwear",
+    "colour": "Orange",
+    "type": "Fine Cardigan",
+    "brand": "Missing",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000441",
+    "category": "Outerwear",
+    "colour": "Camel",
+    "type": "Zip Jacket",
+    "brand": "Not in the list",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000442",
+    "category": "Outerwear",
+    "colour": "Pink",
+    "type": "Longline Blazer",
+    "brand": "Not in the list",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000443",
+    "category": "Outerwear",
+    "colour": "Black",
+    "type": "Single Button Blazer",
+    "brand": "JC",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000444",
+    "category": "Outerwear",
+    "colour": "Cream",
+    "type": "Linen Blazer",
+    "brand": "Not in the list",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000445",
+    "category": "Skirts",
+    "colour": "Pink",
+    "type": "Pinstripe Skirt",
+    "brand": "Not in the list",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000446",
+    "category": "Skirts",
+    "colour": "White",
+    "type": "Denim Mini",
+    "brand": "Not in the list",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000447",
+    "category": "Skirts",
+    "colour": "Black",
+    "type": "Button Skirt",
+    "brand": "H&M",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000448",
+    "category": "Accessories",
+    "colour": "Gold",
+    "type": "Saree Border",
+    "publicPhoto": true
+  },
+  {
+    "id": "900000449",
+    "category": "Jewellery",
+    "colour": "Cream",
+    "type": "Scale Earrings",
+    "publicPhoto": true
+  }
+]

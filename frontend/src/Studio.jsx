@@ -1,3 +1,7 @@
+import { CollectionPhoto } from "./CollectionPhoto";
+import { papers, paper, preview, layerImage, download } from "./media";
+import { useLocation } from "react-router-dom";
+import { fitScore } from "./lab";
 import React, { useState } from "react";
 import { useDrag } from "@use-gesture/react";
 import { useParams, useNavigate, Link } from "react-router-dom";
@@ -11,7 +15,7 @@ import {
   BringToFront,
   SendToBack,
 } from "lucide-react";
-import { useData, src } from "./workspace";
+import { useData, src, useNotes } from "./workspace";
 import { Fields, Icon } from "./ui";
 const clamp = (n) => Math.max(0, Math.min(100, n));
 function Layer({ item, g, index, studio }) {
@@ -42,7 +46,9 @@ function Layer({ item, g, index, studio }) {
     width: size + "%",
     transform: "translate(-50%,-50%) rotate(" + angle + "deg)",
   };
-  const img = <img draggable="false" src={src(g)} alt={g.name} />;
+  const img = (
+    <CollectionPhoto draggable="false" src={g.url || src(g)} alt={g.name} />
+  );
   return studio ? (
     <button
       type="button"
@@ -76,10 +82,25 @@ function Layer({ item, g, index, studio }) {
     </span>
   );
 }
-export function Board({ items, studio }) {
+export function Board({ items, studio, background }) {
   const { garments } = useData();
+  const texture = React.useMemo(
+    () =>
+      ["Linen", "Marble"].includes(background)
+        ? "url(" + paper(background).toDataURL() + ") center/cover"
+        : papers[background],
+    [background],
+  );
   return (
     <div
+      style={
+        texture
+          ? {
+              background: texture,
+              color: background === "Ink" ? "white" : "#362220",
+            }
+          : {}
+      }
       className="board"
       onDragOver={(e) => studio && e.preventDefault()}
       onDrop={(e) => {
@@ -105,7 +126,14 @@ export function Board({ items, studio }) {
           item={i}
           index={n}
           studio={studio}
-          g={garments.find((g) => g._id === i.garment)}
+          g={
+            i.garment
+              ? garments.find((g) => g._id === i.garment)
+              : {
+                  url: layerImage(i, garments),
+                  name: i.text || "Collage layer",
+                }
+          }
         />
       ))}
     </div>
@@ -114,14 +142,61 @@ export function Board({ items, studio }) {
 export default function Studio() {
   const { id } = useParams(),
     { outfits } = useData();
-  const look = outfits.find((o) => o._id === id);
+  const { state, key } = useLocation();
+  const look = id ? outfits.find((o) => o._id === id) : state?.draft;
   return id && !look ? (
     <h2>Look unavailable</h2>
   ) : (
-    <Composer key={id || "new"} row={look || {}} />
+    <Composer key={id || key} row={look || {}} />
   );
 }
-function Composer({ row }) {
+export function Boards() {
+  const { rows, remove } = useNotes("board");
+  const [id, set] = useState("");
+  const row = rows.find((r) => r._id === id);
+  return (
+    <>
+      <div className="filters">
+        <button onClick={() => set("new" + Date.now())}>New board</button>
+        {rows.map((r) => (
+          <button
+            aria-pressed={r === row}
+            key={r._id}
+            onClick={() => set(r._id)}
+          >
+            {r.name}
+          </button>
+        ))}
+        {row && <button onClick={() => remove(id)}>Delete board</button>}
+      </div>
+      <Composer
+        key={row ? row._id : id + "empty"}
+        collage
+        pick={set}
+        row={row ? { ...row, ...row.payload, items: row.payload.layers } : {}}
+      />
+    </>
+  );
+}
+function Composer({ row, collage, pick }) {
+  const { write } = useNotes("board");
+  const [background, bg] = useState(row.background || "Paper"),
+    [colour, tint] = useState("#922d47"),
+    [text, caption] = useState(""),
+    [status, show] = useState("");
+  const { preferences, remember } = useData();
+  const draftKey = "studio-" + (row._id || "new");
+  const [draft, restore] = useState(() =>
+    !collage && (row._id || !row.items?.length) ? preferences[draftKey] : null,
+  );
+  function paste(layer) {
+    if (items.length >= 40) return warn("Remove a layer first.");
+    commit(
+      [...items, { x: 50, y: 50, size: 36, angle: 0, ...layer }],
+      items.length,
+    );
+  }
+
   const { garments, save } = useData(),
     go = useNavigate();
   const [items, set] = useState(row.items || []),
@@ -130,11 +205,16 @@ function Composer({ row }) {
     [query, search] = useState(""),
     [error, warn] = useState(""),
     [busy, wait] = useState(false);
+  const fit = fitScore(
+    items.map((i) => garments.find((g) => g._id === i.garment)),
+  );
   const active = items[index];
   const matches = garments.filter((g) =>
     g.name.toLowerCase().includes(query.toLowerCase()),
   );
   function commit(next, n = index) {
+    show("");
+    if (!collage) remember(draftKey, next);
     record((h) => [...h.slice(-59), { items, index }]);
     set(next);
     select(n);
@@ -142,6 +222,7 @@ function Composer({ row }) {
   function add(garment, x = 50, y = 50) {
     if (!garments.some((g) => g._id === garment)) return;
     if (items.length >= 40) return warn("A look can hold 40 pieces.");
+    if (collage) return paste({ source: garment, x: clamp(x), y: clamp(y) });
     commit(
       [...items, { garment, x: clamp(x), y: clamp(y), size: 42, angle: 0 }],
       items.length,
@@ -158,10 +239,26 @@ function Composer({ row }) {
     e.preventDefault();
     wait(true);
     try {
+      if (collage) {
+        const name = new FormData(e.target).get("name");
+        const result = await write(
+          name,
+          { background, layers: items },
+          row._id,
+        );
+        if (result) {
+          pick(result._id);
+          show("Saved");
+        }
+        wait(false);
+        return;
+      }
       await save("outfits", row._id, {
         ...Object.fromEntries(new FormData(e.target)),
         items,
+        background,
       });
+      remember(draftKey, null);
       go("/lookbook");
     } catch (e) {
       warn(e.message);
@@ -172,13 +269,22 @@ function Composer({ row }) {
     <>
       <div className="heading">
         <h1>
-          Styling <i>Studio</i>
+          {collage ? (
+            <>
+              Mood <i>boards</i>
+            </>
+          ) : (
+            <>
+              Styling <i>Studio</i>
+            </>
+          )}
         </h1>
         <div className="actions">
           <button
             disabled={!history.length}
             onClick={() => {
               const old = history.at(-1);
+              if (!collage) remember(draftKey, old.items);
               set(old.items);
               select(old.index);
               record(history.slice(0, -1));
@@ -191,6 +297,30 @@ function Composer({ row }) {
           </button>
         </div>
       </div>
+      {draft && (
+        <div className="filters">
+          Unsaved layout
+          <button
+            onClick={() => {
+              commit(
+                draft.filter((i) => garments.some((g) => g._id === i.garment)),
+                0,
+              );
+              restore(null);
+            }}
+          >
+            Recover layout
+          </button>
+          <button
+            onClick={() => {
+              remember(draftKey, null);
+              restore(null);
+            }}
+          >
+            Discard
+          </button>
+        </div>
+      )}
       <section className="studio">
         <aside>
           <input
@@ -208,15 +338,29 @@ function Composer({ row }) {
                 draggable
                 onDragStart={(e) => e.dataTransfer.setData("text/plain", g._id)}
               >
-                <img draggable="false" src={src(g)} alt={g.name} />
+                <CollectionPhoto draggable="false" src={src(g)} alt={g.name} />
               </button>
             ))}
           </div>
           {!!garments.length && !matches.length && <p>No matching pieces.</p>}
-          {!garments.length && <Link to="/">Add pieces in Wardrobe</Link>}
+          {!garments.length && (
+            <Link to="/wardrobe">Add pieces in Wardrobe</Link>
+          )}
         </aside>
         <div>
-          <Board items={items} studio={{ index, select, update, add }} />
+          <Board
+            background={background}
+            items={items}
+            studio={{ index, select, update, add }}
+          />
+          {!collage && fit && (
+            <p className="fitNote" aria-live="polite">
+              Styling guide · {fit.score}/100 for {fit.context || "everyday"} ·{" "}
+              {fit.weak
+                ? "Try swapping " + fit.weak
+                : "Colour and silhouette work together"}
+            </p>
+          )}
           {active && (
             <>
               <div className="controls">
@@ -227,7 +371,11 @@ function Composer({ row }) {
                 >
                   {items.map((v, i) => (
                     <option key={i} value={i}>
-                      {i + 1}. {garments.find((g) => g._id === v.garment)?.name}
+                      {i + 1}.{" "}
+                      {garments.find((g) => g._id === (v.garment || v.source))
+                        ?.name ||
+                        v.text ||
+                        (v.source ? "Photo" : "Colour")}
                     </option>
                   ))}
                 </select>
@@ -287,12 +435,94 @@ function Composer({ row }) {
           )}
         </div>
         <form onSubmit={submit}>
-          <h2>Look details</h2>
-          <Fields row={row} keys={["name", "occasion", "aesthetic", "notes"]} />
+          <h2>{collage ? "Scrapbook" : "Look details"}</h2>
+          <label>
+            Background
+            <select value={background} onChange={(e) => bg(e.target.value)}>
+              {Object.keys(papers).map((n) => (
+                <option key={n}>{n}</option>
+              ))}
+            </select>
+          </label>
+          {collage && (
+            <>
+              <label>
+                Inspiration photo
+                <input
+                  type="file"
+                  accept="image/png,image/webp,image/jpeg"
+                  onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    wait(true);
+                    try {
+                      paste({ source: await preview(file) });
+                    } catch (err) {
+                      warn(err.message);
+                    } finally {
+                      wait(false);
+                    }
+                  }}
+                />
+              </label>
+              <div className="fields">
+                <label>
+                  Ink
+                  <input
+                    type="color"
+                    value={colour}
+                    onChange={(e) => tint(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Caption
+                  <input
+                    maxLength={45}
+                    value={text}
+                    onChange={(e) => caption(e.target.value)}
+                  />
+                </label>
+              </div>
+              <div className="filters">
+                {["Swatch", "Tape", "✦", "♡", "Caption"].map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    disabled={k === "Caption" && !text}
+                    onClick={() =>
+                      paste({
+                        colour,
+                        text: k === "Caption" ? text : k === "Swatch" ? "" : k,
+                        size: k === "Swatch" ? 16 : 35,
+                      })
+                    }
+                  >
+                    {k}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          <Fields
+            row={row}
+            keys={
+              collage ? ["name"] : ["name", "occasion", "aesthetic", "notes"]
+            }
+          />
           {error && <p role="alert">{error}</p>}
           <button className="primary" disabled={!items.length || busy}>
-            Save look
+            {collage ? "Save board" : "Save look"}
           </button>
+          <button
+            type="button"
+            disabled={!items.length}
+            onClick={() =>
+              download(items, garments, background, row.name, warn)
+            }
+          >
+            Export PNG
+          </button>
+          <p role="status">{status}</p>
         </form>
       </section>
     </>

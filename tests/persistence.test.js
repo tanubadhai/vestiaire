@@ -10,8 +10,8 @@ import { expect, it } from "vitest";
 // shutdown. The normal connect(true) path discards its directory on close.
 it("retains garment IDs and ordered outfit transforms across a MongoDB restart", async () => {
   const cwd = await mkdtemp(join(tmpdir(), "vestiaire-restart-"));
-  const env = { ...process.env };
-  delete env.MONGODB_URI;
+  const env = { ...process.env, VESTIAIRE_DATA_DIR: join(cwd, "data") };
+  delete env.VESTIAIRE_RETAIL_URI;
   const snapshot = async (first) => {
     const { stdout } = await promisify(execFile)(
       process.execPath,
@@ -25,6 +25,7 @@ it("retains garment IDs and ordered outfit transforms across a MongoDB restart",
   };
   try {
     const before = await snapshot(true);
+    expect(before.feedback).toBe("More linen");
     expect(before.garments).toHaveLength(9);
     expect(before.looks).toHaveLength(3);
     for (const look of before.looks) {

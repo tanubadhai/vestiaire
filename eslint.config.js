@@ -7,7 +7,7 @@ export default [
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true } },
       globals: Object.fromEntries(
-        "location console process confirm FileReader document FormData Buffer fetch"
+        "location localStorage sessionStorage navigator window Image URL URLSearchParams Blob XMLSerializer crypto requestAnimationFrame console process confirm FileReader document FormData Buffer fetch"
           .split(" ")
           .map((k) => [k, "readonly"]),
       ),

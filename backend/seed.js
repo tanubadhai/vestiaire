@@ -1,50 +1,39 @@
+import { catalog } from "../frontend/src/catalog.js";
 import { Garment, Outfit } from "./models.js";
-const pieces = [
-  ["Leather Bomber", "Outerwear", "Chocolate", "Autumn", "Vintage"],
-  ["Cable Knit Sweater", "Tops", "Ivory", "Winter", "Classic"],
-  ["Structured Tote", "Accessories", "Burgundy", "All seasons", "Classic"],
-  ["Wide-Leg Jeans", "Bottoms", "Denim", "All seasons", "Relaxed"],
-  ["Striped Oxford", "Tops", "Sky blue", "Spring", "Preppy"],
-  ["Ballet Flats", "Shoes", "Black", "Spring", "Classic"],
-  ["Silk Slip Dress", "Dresses", "Butter", "Summer", "Minimal"],
-  ["Tailored Blazer", "Outerwear", "Charcoal", "Winter", "Minimal"],
-  ["Pleated Midi Skirt", "Bottoms", "Olive", "Autumn", "Vintage"],
-];
-export async function seed() {
-  const existing = await Garment.find().sort({ asset: 1 });
+const originals = new Map(catalog.map((g) => [g.asset, g]));
+export function expand(row) {
+  const base = originals.get(row.asset);
+  return base ? { ...base, ...row } : row;
+}
+export async function seed(owner, extended = true, includeExisting = false) {
+  if (!owner) throw Error("An account is required.");
   if (
-    existing.length &&
-    (existing.length !== pieces.length ||
-      existing.some((v, i) => v.asset !== "/pieces/" + i + ".webp") ||
-      (await Outfit.exists({})))
+    !includeExisting &&
+    ((await Garment.exists({ owner })) || (await Outfit.exists({ owner })))
   )
     return;
-  const g = existing;
-  if (!existing.length)
-    for (const [
-      i,
-      [name, category, colour, season, aesthetic],
-    ] of pieces.entries())
-      g.push(
-        await Garment.create({
-          name,
-          category,
-          colour,
-          season,
-          aesthetic,
-          asset: "/pieces/" + i + ".webp",
-          favorite: [0, 2, 6].includes(i),
-        }),
-      );
+  const g = await Garment.insertMany(
+    (extended ? catalog : catalog.slice(0, 9)).map(
+      ({ asset, name, aesthetic, favorite, ...rest }) => ({
+        asset,
+        name,
+        aesthetic,
+        favorite,
+        owner,
+        ...(process.env.VERCEL === "1" ? {} : rest),
+      }),
+    ),
+  );
   for (const [name, occasion, aesthetic, layout] of [
     [
-      "Sunday in the city",
+      "Off-duty denim",
       "Weekend",
       "Vintage",
       [
-        [3, 62, 55, 78, 6],
-        [0, 33, 32, 53, -7],
-        [2, 28, 74, 29, -9],
+        [3, 68, 49, 76, 5],
+        [0, 30, 31, 49, -6],
+        [2, 26, 73, 33, 6],
+        [4, 48, 32, 26, 5],
       ],
     ],
     [
@@ -52,23 +41,25 @@ export async function seed() {
       "Dinner",
       "Minimal",
       [
-        [6, 58, 48, 88, 8],
-        [7, 32, 34, 53, -9],
+        [6, 65, 49, 80, 4],
+        [7, 26, 30, 42, -7],
         [5, 29, 79, 30, 0],
       ],
     ],
     [
-      "A slow morning",
+      "Blush hour",
       "Weekend",
       "Classic",
       [
-        [8, 56, 64, 63, 6],
-        [1, 38, 29, 49, -5],
-        [2, 25, 72, 31, 5],
+        [8, 63, 55, 69, 6],
+        [4, 30, 27, 46, -5],
+        [2, 20, 71, 32, 5],
+        [5, 82, 83, 26, -9],
       ],
     ],
   ]) {
     await Outfit.create({
+      owner,
       name,
       occasion,
       aesthetic,

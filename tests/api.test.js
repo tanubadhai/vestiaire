@@ -5,15 +5,21 @@ import { app } from "../backend/app.js";
 import { connect } from "../backend/database.js";
 import { Garment } from "../backend/models.js";
 import { stats } from "../frontend/src/stats.js";
-const api = request(app);
+const api = request.agent(app);
+const login = { email: "one@example.test", password: "testing only 1234" };
+
 let close;
 beforeAll(async () => {
   close = await connect(true);
+  await api
+    .post("/api/auth/register")
+    .send({ ...login, name: "One", starter: "empty" })
+    .expect(201);
 }, 60000);
 afterAll(async () => await close?.());
 const image =
   "data:image/webp;base64," +
-  readFileSync("frontend/public/pieces/0.webp").toString("base64");
+  readFileSync("frontend/open/retail/101750389.webp").toString("base64");
 const piece = { name: "Jacket", category: "Outerwear", colour: "Brown" };
 const path = "/api/garments";
 it("rejects missing fields, invalid IDs and unsupported uploads", async () => {
@@ -113,4 +119,30 @@ it("rejects foreign origins and hides database errors", async () => {
     .get(path)
     .expect(500, { error: "Database unavailable. Try again." });
   vi.restoreAllMocks();
+});
+it("validates activity content, references and deletion order", async () => {
+  const { body: g } = await api
+    .post(path)
+    .send({ ...piece, image })
+    .expect(201);
+  const route = "/api/notes",
+    payload = { date: "2026-12-17", garments: [g._id] },
+    note = { kind: "wear", name: "Out today", payload };
+  for (const p of [
+    {},
+    { ...payload, date: "2026-02-31" },
+    { ...payload, garments: [] },
+  ])
+    await api
+      .post(route)
+      .send({ ...note, payload: p })
+      .expect(400);
+  await api
+    .post(route)
+    .send({ ...note, payload: { ...payload, garments: ["0".repeat(24)] } })
+    .expect(409);
+  const { body: r } = await api.post(route).send(note).expect(201);
+  await api.delete(path + "/" + g._id).expect(409);
+  await api.delete(route + "/" + r._id).expect(204);
+  await api.delete(path + "/" + g._id).expect(204);
 });

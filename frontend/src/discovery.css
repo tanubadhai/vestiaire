@@ -1,0 +1,246 @@
+.stylistHeading,
+.quickEdit,
+.pinbar,
+.vote,
+.swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.stylistHeading,
+.quickEdit,
+.pinbar {
+  justify-content: space-between;
+}
+.stylistHeading {
+  border-bottom: 1px solid var(--ink);
+  margin: 2rem 0;
+  padding-bottom: 1.3rem;
+  align-items: end;
+}
+.stylistHeading h1 {
+  font: 400 clamp(46px, 7vw, 112px)/1.1 var(--serif);
+  margin: 0.6rem 0 0;
+}
+.stylistHeading i,
+.quickEdit a:hover,
+.pinbar a,
+.storySpread a {
+  color: var(--wine);
+}
+.stylistHeading p {
+  max-width: 38ch;
+  line-height: 1.6;
+}
+.quickEdit {
+  padding: 1.2rem 0;
+  border-block: 1px solid var(--line);
+  margin: 2rem 0;
+  font: italic clamp(18px, 2vw, 30px) var(--serif);
+}
+.pinbar {
+  margin: 1rem 0 2rem;
+}
+.pinbar input {
+  width: min(210px, 60vw);
+}
+.inspiration {
+  columns: 3;
+  column-gap: clamp(18px, 2.6vw, 48px);
+}
+.inspiration article {
+  break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+.inspiration h3,
+.versus h3,
+.weekGrid h3,
+.storySpread h3 {
+  font: 400 clamp(22px, 2vw, 36px)/1.2 var(--serif);
+  margin: 15px 0 6px;
+}
+.inspiration p,
+.versus p,
+.weekGrid p {
+  line-height: 1.55;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.swatches {
+  gap: 6px;
+  margin-top: 14px;
+}
+.swatches button {
+  height: 20px;
+  width: 20px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #8886;
+  border-radius: 50%;
+  opacity: 1;
+}
+.vote {
+  gap: 6px;
+  margin: 12px 0;
+}
+.vote button,
+.vote a {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: inherit;
+}
+.vote button:hover,
+.vote button[aria-pressed="true"],
+.weekGrid button[aria-pressed="true"],
+.compareBar {
+  color: var(--paper);
+  background: var(--ink);
+}
+.lookTools button {
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.compareBar {
+  position: sticky;
+  top: 80px;
+  z-index: 5;
+  padding: 14px;
+  border-radius: 6px;
+}
+.versus,
+.storySpread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+}
+.storySpread {
+  background: var(--tile);
+  padding: 4vw;
+  align-items: center;
+}
+.storySpread h2 {
+  font: italic clamp(36px, 5vw, 86px)/1.1 var(--serif);
+  margin: 20px 0;
+}
+.weekControls {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.weekGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+.weekGrid select {
+  max-width: 100%;
+  margin-bottom: 10px;
+}
+.weekGrid article {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 960px) {
+  .inspiration {
+    columns: 2;
+  }
+}
+@media (max-width: 630px) {
+  .inspiration {
+    columns: 1;
+  }
+  .storySpread {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .quickEdit {
+    display: grid;
+  }
+  .stylistHeading {
+    margin: 1rem 0;
+  }
+  .weekGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .weekGrid select {
+    padding-inline: 4px;
+  }
+  .weekGrid h3 {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes revealLook {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .inspiration article,
+  .weekGrid article,
+  .storySpread,
+  .piece {
+    animation: revealLook 0.38s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+  }
+  .inspiration article:nth-child(3n + 2),
+  .weekGrid article:nth-child(even) {
+    animation-delay: 65ms;
+  }
+  .inspiration .board,
+  .piece img,
+  .swatches button {
+    transition: transform 0.32s cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .inspiration a:hover .board {
+      transform: translateY(-5px);
+    }
+    .piece:hover img {
+      transform: scale(1.035);
+    }
+    .swatches button:hover {
+      transform: scale(1.16);
+    }
+  }
+}
+
+.inspiration article > a,
+.storySpread > a {
+  display: block;
+  width: 100%;
+}
+.inspiration article > a .board {
+  width: 100%;
+}
+img[data-loaded="false"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  img[data-loaded="true"] {
+    animation: revealPhoto 0.2s ease-out;
+  }
+  @keyframes revealPhoto {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

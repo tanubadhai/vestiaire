@@ -1,0 +1,305 @@
+.chapters,
+.seasonBar,
+.colourShelf,
+.pageTurns,
+.paletteBand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chapters {
+  gap: clamp(14px, 2vw, 30px);
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+  font-size: 14px;
+}
+.chapters .active {
+  color: var(--wine);
+  box-shadow: inset 0 -2px var(--wine);
+}
+.portraitHero {
+  background: var(--tile);
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  padding: clamp(20px, 4vw, 72px);
+  overflow: hidden;
+  border-radius: 10px;
+}
+.portraitHero > div,
+.portraitLook {
+  min-width: 0;
+}
+.portraitHero h2,
+.portraitSection h2,
+.valueStats h2 {
+  font: italic 400 clamp(40px, 4.6vw, 82px)/1.12 var(--serif);
+  color: var(--wine);
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.portraitHero p,
+.portraitSection p {
+  line-height: 1.6;
+  max-width: 52ch;
+}
+.portraitHero small,
+.familyGrid small,
+.valueStats small {
+  font:
+    500 12px/1.5 "DM Sans",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.portraitHero .actions {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.portraitLook {
+  display: block;
+  width: 100%;
+  font: italic 24px/1.25 var(--serif);
+}
+.portraitLook .board,
+.swipeBoard .board {
+  margin-bottom: 12px;
+  border-radius: 9px;
+}
+.portraitLook .layer,
+.swipeBoard .layer {
+  pointer-events: none;
+}
+.swipeBoard {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.portraitSection {
+  margin: 36px auto;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.wrapped {
+  background: #582637;
+  color: #fff7eb;
+}
+.portraitHero.wrapped .outline,
+.portraitHero.wrapped .outline:hover {
+  color: #fff4e3;
+  border-color: #fff4e3;
+  background: transparent;
+}
+.wrapped :is(h2, small) {
+  color: #fff4e3;
+}
+.wrapped .pageTurns button {
+  color: #fff4e3;
+  width: 44px;
+  background: #ffffff19;
+  border-radius: 50%;
+}
+.pageTurns {
+  margin: 22px 0;
+}
+.rankLine {
+  display: grid;
+  grid-template-columns: minmax(95px, 1fr) 1.3fr 44px;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.rankLine > div {
+  height: 8px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 10px;
+}
+.rankLine > div > div {
+  height: 100%;
+  background: currentColor;
+  border-radius: 10px;
+}
+.familyGrid,
+.valueStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 2vw;
+  margin: 24px 0;
+}
+.familyGrid article,
+.valueStats > div {
+  padding: clamp(20px, 2vw, 38px);
+  background: var(--tile);
+  border-radius: 10px;
+}
+.valueStats h2 {
+  font-size: clamp(30px, 3vw, 50px);
+}
+.familyGrid h3 {
+  font: 400 clamp(25px, 2.5vw, 40px)/1.2 var(--serif);
+  margin: 16px 0;
+}
+.paletteBand {
+  gap: 0;
+}
+.paletteBand a {
+  flex: 1;
+  min-height: 55px;
+}
+.valueRow {
+  display: grid;
+  grid-template-columns: 65px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.valueRow img {
+  height: 68px;
+  object-fit: contain;
+}
+.valueRow small {
+  display: block;
+}
+.colourShelf {
+  margin: 20px 0;
+}
+.colourShelf button,
+.seasonBar button {
+  padding: 7px 13px;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.colourShelf span {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid #9998;
+}
+.colourShelf button[aria-pressed="true"],
+.seasonBar button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+@media (max-width: 760px) {
+  .portraitHero,
+  .familyGrid,
+  .valueStats {
+    grid-template-columns: 1fr;
+  }
+  .portraitHero {
+    gap: 22px;
+  }
+  .valueStats {
+    gap: 6px;
+  }
+  .valueStats > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px;
+  }
+  .valueStats h2 {
+    margin: 0;
+  }
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .colourShelf {
+    max-height: 170px;
+    overflow: auto;
+  }
+  .portraitHero h2 {
+    font-size: 38px;
+  }
+  .portraitHero .actions {
+    gap: 8px;
+  }
+  .portraitHero .actions button {
+    padding-inline: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portraitHero,
+  .familyGrid .portraitLook:nth-child(-n + 3) {
+    animation: placeLook 0.35s ease-out;
+  }
+  .familyGrid .portraitLook:hover {
+    transform: translateY(-4px);
+  }
+  .portraitLook {
+    transition: transform 0.25s ease-out;
+  }
+}
+
+.archiveLine {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 2fr 1fr;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  text-align: left;
+}
+.archiveLine meter {
+  width: 100%;
+}
+.archiveLine[aria-pressed="true"] {
+  font-weight: 600;
+  background: var(--tile);
+}
+@media (max-width: 760px) {
+  .portraitHero .swipeBoard {
+    grid-row: 1;
+    width: min(100%, 34svh);
+    justify-self: center;
+  }
+  .portraitHero:has(.swipeBoard) {
+    gap: 0;
+    padding: 12px;
+  }
+  .portraitHero:has(.swipeBoard) h2 {
+    font-size: 30px;
+    margin: 4px 0;
+  }
+  .portraitHero:has(.swipeBoard) p {
+    margin: 4px 0;
+  }
+  .portraitHero:has(.swipeBoard) .actions {
+    margin-top: 6px;
+  }
+  section:has(> .portraitHero .swipeBoard) .stylistHeading {
+    display: none;
+  }
+  .chapters {
+    padding: 4px 0;
+  }
+  .portraitSection .archiveLine {
+    grid-template-columns: 1fr 1fr 1.4fr;
+    font-size: 12px;
+  }
+  .colourShelf {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .colourShelf button {
+    white-space: nowrap;
+  }
+  .seasonBar {
+    gap: 4px;
+  }
+  .seasonBar button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}

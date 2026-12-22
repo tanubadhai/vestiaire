@@ -1,0 +1,89 @@
+.security {
+  margin: 16px 0;
+  text-align: left;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.security summary,
+details.security > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--wine);
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+}
+.security button:not(.primary),
+.security a {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 38px;
+}
+.security button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.security label {
+  display: block;
+  margin: 10px 0;
+  text-transform: none;
+}
+.security input:not([type="checkbox"]),
+.security select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  font-size: 16px;
+  margin: 6px 0;
+}
+.security input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+.safeActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.codeBox {
+  padding: 12px;
+  background: var(--tile);
+}
+.sharedLook {
+  text-align: center;
+  max-width: 660px;
+  padding-top: 4vh;
+}
+.sharedLook img {
+  max-width: 100%;
+  display: block;
+  margin: 18px auto;
+}
+.sharedLook h1 {
+  font-size: clamp(38px, 5vw, 66px);
+  margin: 15px auto;
+}
+.entry .security form {
+  padding: 14px;
+  background: var(--tile);
+}
+.security [role="status"] {
+  color: var(--wine);
+}
+@media (max-width: 600px) {
+  .entryPanel {
+    min-width: 0;
+    max-width: 90vw;
+  }
+  .accountPanel {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

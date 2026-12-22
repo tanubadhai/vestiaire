@@ -1,0 +1,212 @@
+main.entry {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100svh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.entryArt {
+  background: #e9dfce;
+  color: #42291d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4vh;
+  padding: 5vh 4vw;
+}
+.flatlay {
+  position: relative;
+  width: min(100%, 67vh);
+  aspect-ratio: 1;
+}
+.flatlay img {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(3px 9px 7px #54331a26);
+}
+.flatlay :nth-child(1) {
+  width: 51%;
+  top: 49%;
+  left: 4%;
+  height: 48%;
+  transform: rotate(6deg);
+}
+.flatlay :nth-child(2) {
+  width: 51%;
+  height: 55%;
+  left: 1%;
+  top: 0;
+  transform: rotate(-7deg);
+}
+.flatlay :nth-child(3) {
+  width: 39%;
+  height: 32%;
+  top: 28%;
+  right: 2%;
+  transform: rotate(7deg);
+}
+.flatlay :nth-child(4) {
+  width: 32%;
+  height: 36%;
+  right: 10%;
+  bottom: 0;
+  transform: rotate(-12deg);
+}
+.flatlay :nth-child(5) {
+  width: 32%;
+  height: 20%;
+  right: 10%;
+  top: 4%;
+  transform: rotate(12deg);
+}
+.flatlay :nth-child(6) {
+  width: 10%;
+  height: 21%;
+  top: 41%;
+  left: 49%;
+  transform: rotate(14deg);
+}
+.entryArt > div:last-child {
+  border-top: 1px solid #907967;
+  width: min(100%, 67vh);
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.entryArt i {
+  font: italic 25px var(--serif);
+}
+.entryPanel {
+  width: min(390px, 85%);
+  margin: auto;
+  padding: 40px 0;
+}
+.entry > section {
+  display: flex;
+}
+.entryPanel .logo {
+  font-size: 32px;
+  margin-bottom: clamp(26px, 6vh, 72px);
+}
+.entryPanel h1 {
+  font-size: clamp(39px, 4vw, 57px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: 0;
+}
+.entryPanel p {
+  line-height: 1.6;
+  margin: 14px 0 22px;
+}
+.entryPanel label,
+.accountPanel label {
+  text-transform: none;
+  gap: 8px;
+  margin: 15px 0 8px;
+}
+.entryPanel input,
+.entryPanel select {
+  width: 100%;
+  min-height: 47px;
+}
+.entryPanel .primary,
+.accountPanel .primary {
+  width: 100%;
+  margin: 20px 0 6px;
+  min-height: 48px;
+}
+.entryPanel .switchAuth {
+  display: flex;
+  margin: auto;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.secret {
+  position: relative;
+}
+.secret input {
+  padding-right: 48px;
+}
+.secret button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46px;
+}
+.account .avatar {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 36px;
+  min-height: 36px;
+  font: italic 21px var(--serif);
+  background: var(--tile);
+}
+.accountPanel {
+  overflow-wrap: anywhere;
+  max-width: 460px;
+}
+.accountPanel textarea {
+  min-height: 88px;
+}
+.accountPanel .line {
+  gap: 16px;
+}
+.accountPanel form {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+@media (max-width: 1050px) {
+  header .account .word {
+    display: none;
+  }
+  header .account {
+    gap: 2px;
+  }
+}
+@media (max-width: 760px) {
+  main.entry {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .entryArt {
+    display: none;
+  }
+  .entryPanel {
+    padding: 26px 0;
+  }
+  .entryPanel .logo {
+    margin-bottom: 30px;
+  }
+}
+@media (max-width: 385px) {
+  header .logo {
+    font-size: 26px;
+  }
+  header .account button:first-child {
+    margin: 0;
+  }
+  header .account button,
+  header .account a {
+    min-width: 32px;
+  }
+  header .account .avatar {
+    width: 32px;
+    min-height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entryPanel {
+    animation: placeLook 0.22s ease-out;
+  }
+  .flatlay {
+    animation: placeLook 0.32s ease-out;
+  }
+}
+.hosted .monogram {
+  font: italic clamp(180px, 27vw, 460px)/1 var(--serif);
+  color: #702037;
+}

@@ -1,0 +1,451 @@
+/* Collection and wear journal */
+header nav {
+  gap: clamp(14px, 2.1vw, 40px);
+}
+header nav a {
+  font-size: 14px;
+}
+header nav a.active {
+  font-weight: 500;
+}
+.editHead,
+.editLinks,
+.editBar,
+.viewSwitch,
+.browseStrip,
+.weekLine {
+  display: flex;
+  align-items: center;
+}
+.editHead,
+.editBar {
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.editHead {
+  padding: 38px 0 26px;
+  align-items: end;
+}
+.eyebrow,
+.editPage .story small:first-of-type {
+  font:
+    500 11px/1.5 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.editHead h1,
+.wearPanel h2 {
+  font: 400 clamp(54px, 6vw, 98px)/1.08 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 7px 0 0;
+}
+.editHead i,
+.wearPanel i {
+  color: var(--wine);
+}
+.editLinks {
+  flex-wrap: wrap;
+  gap: 22px;
+  font-size: 14px;
+}
+.editLinks .primary {
+  padding: 0 23px;
+  min-height: 46px;
+  border-radius: 40px;
+}
+.browseStrip {
+  gap: 12px;
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+.browseStrip > button,
+.viewSwitch button {
+  width: 38px;
+  min-height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.browseStrip > button:hover,
+.viewSwitch button:hover {
+  background: var(--tile);
+}
+.browseStrip .fashionDirections {
+  margin: 0;
+  min-width: 0;
+  padding: 4px;
+  scrollbar-width: none;
+  grid-auto-columns: max-content;
+  gap: 12px;
+}
+.browseStrip .fashionDirections button {
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 15px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+}
+.browseStrip .fashionDirections img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 5px;
+}
+.browseStrip .fashionDirections span {
+  font:
+    500 14px "DM Sans",
+    sans-serif;
+  min-height: 0;
+}
+.browseStrip .fashionDirections button[aria-pressed="true"],
+.viewSwitch button[aria-pressed="true"],
+.lookFrame .instantPin[aria-pressed="true"] {
+  background: var(--wine);
+  color: var(--paper);
+  border-color: var(--wine);
+}
+.editBar {
+  padding: 18px 0 0;
+}
+.editBar .filters {
+  margin: 0;
+  gap: 10px;
+}
+.editFilters select {
+  background: transparent;
+  border-radius: 7px;
+  border-color: var(--line);
+  font-size: 14px;
+  padding: 9px 12px;
+  max-width: 220px;
+  min-height: 42px;
+}
+.clearEdit {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--wine);
+  padding: 0 9px;
+}
+.viewSwitch {
+  gap: 3px;
+  font-size: 14px;
+}
+.viewSwitch span {
+  margin-right: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.editPage .editGrid {
+  margin-top: 19px;
+  gap: 36px clamp(14px, 2vw, 36px);
+}
+.lookFrame {
+  container-type: inline-size;
+  position: relative;
+  min-width: 0;
+}
+.editPage .story .board {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.lookFrame .instantPin {
+  position: absolute;
+  top: calc(100cqw + 6px);
+  right: 0;
+  color: var(--wine);
+  background: var(--tile);
+  min-height: 39px;
+  width: 39px;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px #37211810;
+}
+.editPage .story small:first-of-type,
+.editPage .story h2 {
+  padding-right: 44px;
+}
+.editPage .story h2 {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font: 400 clamp(26px, 2.35vw, 42px)/1.16 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.editPage .story h2 svg {
+  flex-shrink: 0;
+  color: var(--wine);
+}
+.editPage .story p {
+  font-size: 14px;
+}
+.editPage .story small:last-child:not(:first-of-type) {
+  color: color-mix(in srgb, var(--ink) 77%, var(--paper));
+}
+.compactEdit .editGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 23px 14px;
+}
+.compactEdit .story :is(p, small:not(:first-of-type), h2 svg) {
+  display: none;
+}
+.compactEdit .story h2 {
+  font-size: 22px;
+}
+.compactEdit .story small:first-of-type {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+.compactEdit .story > div:last-child {
+  padding: 9px 0 0;
+}
+.compactEdit .instantPin {
+  top: calc(100cqw + 5px);
+  min-height: 35px;
+  width: 35px;
+}
+.wearPanel strong {
+  display: inline;
+  font-size: inherit;
+  font-weight: 600;
+  margin: 0;
+}
+.editPage :focus-visible,
+.wearPanel :focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+}
+.wearPanel {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 5vw;
+  align-items: center;
+  margin: 24px 0 36px;
+  padding: clamp(20px, 3.5vw, 54px);
+  background: var(--tile);
+  border-radius: 12px;
+}
+.wearPanel h2 {
+  font-size: clamp(38px, 4vw, 68px);
+}
+.wearPanel p {
+  line-height: 1.6;
+  max-width: 46ch;
+}
+.wearPanel .editLinks {
+  color: var(--wine);
+}
+.weekLine {
+  margin-top: 17px;
+  gap: 15px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.weekLine > span {
+  width: 136px;
+}
+.weekLine > div {
+  flex: 1;
+  background: var(--line);
+  height: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.weekLine > div span {
+  display: block;
+  height: 100%;
+  background: var(--wine);
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .instantPin,
+  .editPage .story h2 svg {
+    transition: transform 0.18s ease-out;
+  }
+  .instantPin:hover {
+    transform: scale(1.08);
+  }
+  .story:hover h2 svg {
+    transform: translate(3px, -3px);
+  }
+  .editPage .lookFrame:nth-child(-n + 5) .story {
+    animation: placeLook 0.24s ease-out;
+  }
+}
+@media (max-width: 1150px) {
+  header .account .word {
+    display: none;
+  }
+  header .account {
+    gap: 4px;
+  }
+  .compactEdit .editGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1020px) {
+  header {
+    grid-template-columns: 1fr auto;
+    height: auto;
+    padding-top: 8px;
+  }
+  header nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-content: space-between;
+    height: 48px;
+  }
+  .compactEdit .editGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wearPanel {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .editHead {
+    padding: 25px 0 18px;
+  }
+  .editHead h1 {
+    font-size: clamp(44px, 10vw, 58px);
+  }
+  .editHead .editLinks {
+    gap: 18px;
+  }
+  .editHead .editLinks .primary {
+    min-height: 40px;
+    padding: 0 16px;
+  }
+  .browseStrip {
+    gap: 0;
+    padding: 6px 0;
+  }
+  .browseStrip .fashionDirections {
+    gap: 7px;
+  }
+  .browseStrip > button {
+    width: 26px;
+  }
+  .browseStrip .fashionDirections img {
+    width: 34px;
+    height: 34px;
+  }
+  .browseStrip .fashionDirections span {
+    font-size: 13px;
+  }
+  .editBar {
+    gap: 10px;
+    padding-top: 13px;
+  }
+  .editBar .filters {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    width: 100%;
+    gap: 6px;
+  }
+  .editFilters select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 13px;
+  }
+  .editBar .viewSwitch {
+    width: 100%;
+  }
+  .viewSwitch span {
+    margin-right: auto;
+  }
+  .editPage .editGrid {
+    margin-top: 12px;
+  }
+  .editPage .story .board {
+    max-width: none;
+  }
+  .compactEdit .editGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 10px;
+  }
+  header nav {
+    gap: 0;
+  }
+  header nav a {
+    font-size: clamp(11px, 3.1vw, 14px);
+  }
+}
+@media (max-width: 379px) {
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: auto;
+  }
+  header nav a {
+    height: 38px;
+    font-size: 13px;
+  }
+  header .logo {
+    font-size: 26px;
+  }
+  header .account {
+    gap: 0;
+  }
+  header .account button,
+  header .account a {
+    min-width: 32px;
+  }
+  .editBar .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .editFilters select:first-child {
+    grid-column: 1/-1;
+  }
+  .weekLine {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .weekLine > span {
+    width: 112px;
+  }
+}
+
+.ownedChoice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.ownedChoice input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--wine);
+}
+.magazineLinks {
+  counter-reset: chapter;
+}
+.magazineLinks a {
+  counter-increment: chapter;
+}
+.magazineLinks a:before {
+  content: "0" counter(chapter);
+  font: italic 20px var(--serif);
+  color: var(--wine);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home .montage .layer img {
+    animation: pageReveal 0.48s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  }
+  .home .montage .layer:nth-child(even) img {
+    animation-delay: 0.08s;
+  }
+  @keyframes pageReveal {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}

@@ -28,7 +28,14 @@ export function HeartButton({ row, kind }) {
 export function Modal({ title, close, children }) {
   const ref = useRef();
   useEffect(() => {
-    ref.current.showModal();
+    const dialog = ref.current;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (trigger?.isConnected && document.activeElement === document.body)
+        trigger.focus({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog aria-label={title} ref={ref} onCancel={close}>
@@ -49,16 +56,27 @@ export function Fields({ row, keys }) {
         ? "Aesthetic tags"
         : k === "price"
           ? "Purchase price (₹)"
-          : k}
+          : k === "weight"
+            ? "Weight (g)"
+            : k === "purchased"
+              ? "Purchase date"
+              : k}
       {k === "notes" ? (
         <textarea name={k} defaultValue={row[k]} maxLength={2000} />
       ) : (
         <input
-          type={k === "price" ? "number" : "text"}
+          type={
+            ["price", "weight"].includes(k)
+              ? "number"
+              : k === "purchased"
+                ? "date"
+                : "text"
+          }
           min="0"
           step="0.01"
           required={["name", "colour"].includes(k)}
           name={k}
+          list={k === "aesthetic" ? "styleTags" : undefined}
           defaultValue={row[k]}
           maxLength={100}
         />

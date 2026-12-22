@@ -5,3 +5,7 @@ dist/
 *.log
 coverage/
 .impeccable/
+frontend/public/
+.vercel
+.env*
+!.env.example

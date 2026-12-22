@@ -1,3 +1,5 @@
+import { Publish } from "./Security";
+import { download } from "./media";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, Heart, ChevronLeft, ChevronRight } from "lucide-react";
@@ -5,12 +7,13 @@ import { useData } from "./workspace";
 import { Board } from "./Studio";
 import { HeartButton, Filter, Modal } from "./ui";
 export function Lookbook() {
-  const { outfits, save } = useData();
+  const { outfits, save, garments } = useData();
   const [id, open] = useState(),
     [fav, toggle] = useState(false),
     [occasion, choose] = useState(""),
     [aesthetic, pick] = useState(""),
     [error, warn] = useState("");
+  const [compare, pair] = useState([]);
   const look = outfits.find((o) => o._id === id);
   const rows = outfits.filter(
     (o) =>
@@ -29,6 +32,16 @@ export function Lookbook() {
         </Link>
       </div>
       <div className="filters">
+        {outfits.length >= 2 && (
+          <button
+            className="outline"
+            onClick={() =>
+              pair(compare.length ? [] : outfits.slice(0, 2).map((o) => o._id))
+            }
+          >
+            {compare.length ? "Close comparison" : "Compare looks"}
+          </button>
+        )}
         <Filter
           rows={outfits}
           field="occasion"
@@ -45,10 +58,40 @@ export function Lookbook() {
           <Heart fill={fav ? "currentColor" : "none"} /> Favourites
         </button>
       </div>
+      {compare.length > 0 && (
+        <section className="duo brief">
+          {compare.map((v, i) => {
+            const o = outfits.find((o) => o._id === v);
+            return (
+              <div key={i}>
+                <select
+                  aria-label={"Look " + (i + 1)}
+                  value={v}
+                  onChange={(e) =>
+                    pair(compare.map((x, j) => (i === j ? e.target.value : x)))
+                  }
+                >
+                  {outfits.map((o) => (
+                    <option value={o._id} key={o._id}>
+                      {o.name}
+                    </option>
+                  ))}
+                </select>
+                {o && (
+                  <>
+                    <Board background={o.background} items={o.items} />
+                    <Link to={"/dress?look=" + v}>Remix {o.name}</Link>
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
       <section className="looks">
         {rows.map((o) => (
           <article key={o._id}>
-            <Board items={o.items} />
+            <Board background={o.background} items={o.items} />
             <button
               className="open"
               onClick={() => {
@@ -74,7 +117,21 @@ export function Lookbook() {
       )}
       {look && (
         <Modal title={look.name} close={() => open()}>
-          <Board items={look.items} />
+          <Board background={look.background} items={look.items} />
+          <Publish look={look} />
+          <div className="filters">
+            <button
+              onClick={() =>
+                download(look.items, garments, look.background, look.name, warn)
+              }
+            >
+              Export PNG
+            </button>
+            <Link to={"/journal?look=" + id}>Log wear</Link>
+            <Link to="/mirror" state={{ draft: look }}>
+              Compare photos
+            </Link>
+          </div>
           <p>
             {look.occasion} · {look.aesthetic}
           </p>
@@ -84,13 +141,22 @@ export function Lookbook() {
             <button
               onClick={() => {
                 if (confirm("Delete this look?"))
-                  save("outfits", id, null, "DELETE").catch((e) =>
-                    warn(e.message),
-                  );
+                  save("outfits", id, null, "DELETE")
+                    .then(() => pair([]))
+                    .catch((e) => warn(e.message));
               }}
             >
               Delete look
             </button>
+            <Link to={"/dress?look=" + id}>Remix</Link>
+            <Link
+              to="/studio"
+              state={{
+                draft: { ...look, _id: undefined, name: look.name + " II" },
+              }}
+            >
+              Duplicate
+            </Link>
             <Link className="primary" to={"/studio/" + id}>
               Edit look
             </Link>
@@ -126,6 +192,7 @@ export function Calendar() {
         <h1>
           Outfit <i>Calendar</i>
         </h1>
+        <Link to="/week">Plan a week →</Link>
       </div>
       <div className="planner">
         <div>
@@ -236,7 +303,7 @@ export function Calendar() {
                 const o = outfits.find((o) => o._id === p.outfit);
                 return (
                   <article key={p._id}>
-                    <Board items={o.items} />
+                    <Board background={o.background} items={o.items} />
                     <div className="line">
                       <Link to={"/studio/" + o._id}>{o.name}</Link>
                       <button
