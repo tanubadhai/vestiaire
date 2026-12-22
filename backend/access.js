@@ -84,15 +84,19 @@ export function installAccess({
       fail(403, "Check your current password.");
     return u;
   }
-  async function send(u, kind) {
+  async function send(u, kind, sessionDigest) {
     if (!mail) fail(503, "Email delivery is unavailable.");
     await budget("mail:" + u._id, 3, 3600);
     await budget("all-mail", 50, 86400);
-    const code = token();
+    const code =
+      kind === "verifyCode" ? randomBytes(6).toString("hex") : token();
     await User.updateOne(
       { _id: u._id },
       {
         $set: {
+          ...(kind === "verifyCode"
+            ? { verificationSession: sessionDigest }
+            : {}),
           [kind]: fingerprint(code),
           [kind + "Until"]: new Date(Date.now() + 900000),
         },
@@ -103,7 +107,13 @@ export function installAccess({
     } catch {
       await User.updateOne(
         { _id: u._id, [kind]: fingerprint(code) },
-        { $unset: { [kind]: 1, [kind + "Until"]: 1 } },
+        {
+          $unset: {
+            [kind]: 1,
+            [kind + "Until"]: 1,
+            ...(kind === "verifyCode" ? { verificationSession: 1 } : {}),
+          },
+        },
       );
       console.warn(
         "Vestiaire email not sent. Check Free plan, credits and sender status.",
@@ -148,7 +158,14 @@ export function installAccess({
       const user = await User.findOneAndUpdate(query, {
         $set: { salt, hash },
         $inc: { authVersion: 1 },
-        $unset: { recovery: 1, mailCode: 1, verifyCode: 1, passkey: 1 },
+        $unset: {
+          recovery: 1,
+          mailCode: 1,
+          verifyCode: 1,
+          verificationSession: 1,
+          verifyCodeUntil: 1,
+          passkey: 1,
+        },
       });
       if (!user) fail(400, "Invalid or expired recovery code.");
       await Session.deleteMany({ user: user._id });
@@ -218,7 +235,13 @@ export function installAccess({
           {
             $set: { salt, hash },
             $inc: { authVersion: 1 },
-            $unset: { recovery: 1, mailCode: 1, verifyCode: 1 },
+            $unset: {
+              recovery: 1,
+              mailCode: 1,
+              verifyCode: 1,
+              verificationSession: 1,
+              verifyCodeUntil: 1,
+            },
           },
         );
         if (!changed.matchedCount)
@@ -230,31 +253,70 @@ export function installAccess({
       res.clearCookie("vestiaire_session", options).sendStatus(204);
     });
     auth.get("/auth/security", async (req, res) => {
-      const u = await User.findById(req.owner).select("+recovery +passkey");
+      const u = await User.findById(req.owner).select(
+        "+recovery +passkey +verificationSession +verifyCode",
+      );
       res.json({
         backup: !!u.recovery,
         passkey: !!u.passkey,
         verified: !!u.verified,
+        pendingUntil:
+          u.verifyCode && u.verifyCodeUntil > Date.now()
+            ? u.verifyCodeUntil
+            : null,
+        confirmedHere:
+          !!u.verifyCode &&
+          !!req.sessionDigest &&
+          u.verificationSession === req.sessionDigest,
         mail,
       });
     });
     auth.post("/auth/verify", limit, async (req, res) => {
       if (!mail) fail(503, "Email delivery is unavailable.");
-      const user = await confirm(req);
-      if (!req.body.code) {
-        await send(user, "verifyCode");
+      if (req.body.code === undefined || req.body.code === "") {
+        const user = await confirm(req);
+        if (user.verified) return res.sendStatus(204);
+        await send(user, "verifyCode", req.sessionDigest);
         return res.sendStatus(204);
       }
+      const code = z
+        .string()
+        .max(256)
+        .parse(req.body.code)
+        .replace(/[\s-]/g, "")
+        .toLowerCase();
+      if (!/^(?:[a-f0-9]{12}|[a-f0-9]{48})$/.test(code))
+        fail(
+          400,
+          "Paste the complete code from your newest verification email.",
+        );
+      const pending = await User.findById(req.owner).select(
+        "+verifyCode +verificationSession",
+      );
+      if (!pending?.verifyCode || !(pending.verifyCodeUntil > Date.now()))
+        fail(400, "No active code. Request a new verification email.");
+      const sameSession =
+        !!req.sessionDigest &&
+        pending.verificationSession === req.sessionDigest;
+      if (!sameSession) await confirm(req);
+      await budget("verify-attempt:" + req.owner, 10, 900);
       const result = await User.updateOne(
         {
           _id: req.owner,
-          verifyCode: fingerprint(z.string().length(48).parse(req.body.code)),
+          verifyCode: fingerprint(code),
           verifyCodeUntil: { $gt: new Date() },
+          ...(sameSession ? { verificationSession: req.sessionDigest } : {}),
         },
-        { $set: { verified: true }, $unset: { verifyCode: 1 } },
+        {
+          $set: { verified: true },
+          $unset: { verifyCode: 1, verifyCodeUntil: 1, verificationSession: 1 },
+        },
       );
       if (!result.matchedCount)
-        fail(400, "Invalid or expired verification code.");
+        fail(
+          400,
+          "Code does not match. Open the newest “Verify your Vestiaire email” message and copy its code.",
+        );
       res.sendStatus(204);
     });
     auth.post("/auth/backup", limit, async (req, res) => {

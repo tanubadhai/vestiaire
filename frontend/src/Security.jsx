@@ -153,13 +153,29 @@ export function Protection() {
       .then(update)
       .catch((e) => say(e.message));
   }, []);
+  const [mailPassword, setMailPassword] = useState("");
+  const [resend, requestNew] = useState(false);
+  const [clock, tick] = useState(Date.now);
+  useEffect(() => {
+    if (!info.pendingUntil) return;
+    const timer = window.setInterval(() => tick(Date.now()), 5000);
+    return () => window.clearInterval(timer);
+  }, [info.pendingUntil]);
+  const pending = !resend && Date.parse(info.pendingUntil) > clock;
+  const valid = /^(?:[0-9a-f]{12}|[0-9a-f]{48})$/i.test(verify);
   async function action(name) {
     wait(true);
     say("");
     store("");
     try {
-      const body = { password: secret };
-      if (name === "verify") body.code = verify;
+      const body = { password: name === "verify" ? mailPassword : secret };
+      if (name === "verify") {
+        if (pending) {
+          if (!valid) throw Error("Copy the complete verification code.");
+          body.code = verify;
+          if (info.confirmedHere) delete body.password;
+        } else requestNew(true);
+      }
       const response = await call(name, body);
       if (name === "enroll") {
         const { startRegistration } = await import("@simplewebauthn/browser");
@@ -169,16 +185,27 @@ export function Protection() {
         );
       }
       if (name === "backup") store(response.code);
-      if (name === "verify" && verify)
+      if (name === "verify" && body.code)
         window.dispatchEvent(new window.Event("privacy-change"));
-      if (name === "verify" && !verify)
-        say("Check your inbox, then enter the code and password.");
-      else say("Security settings updated.");
+      if (name === "verify" && !body.code) {
+        requestNew(false);
+        tick(Date.now());
+        say("Sent. Check the newest verification email, including Spam.");
+      } else say("Security settings updated.");
       set("");
+      setMailPassword("");
       enter("");
       update(await call("security"));
     } catch (e) {
-      say(message(e));
+      if (name === "verify" && e.status === 400)
+        call("security")
+          .then(update)
+          .catch(() => {});
+      say(
+        e.status === 429
+          ? "Too many attempts. Wait before retrying. Only three emails can be requested per hour."
+          : message(e),
+      );
     } finally {
       wait(false);
     }
@@ -190,11 +217,112 @@ export function Protection() {
           if (!e.currentTarget.open) {
             set("");
             store("");
+            setMailPassword("");
+            enter("");
             say("");
           }
         }}
       >
         <summary>Security & recovery</summary>
+        {info.mail &&
+          (info.verified ? (
+            <p>Email verified</p>
+          ) : (
+            <section aria-label="Email verification">
+              <h3>{pending ? "Enter your email code" : "Verify your email"}</h3>
+              {!pending || !info.confirmedHere ? (
+                <label>
+                  Vestiaire password
+                  <input
+                    type="password"
+                    autoComplete="current-password"
+                    value={mailPassword}
+                    onChange={(e) => setMailPassword(e.target.value)}
+                  />
+                </label>
+              ) : null}
+              {pending ? (
+                <>
+                  <p>
+                    Open the newest “Verify your Vestiaire email” sent to{" "}
+                    {user.email}. This code expires at{" "}
+                    {new Date(info.pendingUntil).toLocaleTimeString()}.{" "}
+                    {info.confirmedHere
+                      ? "Your password was already confirmed."
+                      : ""}
+                  </p>
+                  <label>
+                    Email verification code
+                    <input
+                      value={verify}
+                      spellCheck={false}
+                      autoCapitalize="none"
+                      autoComplete="one-time-code"
+                      onChange={(e) =>
+                        enter(e.target.value.replace(/[\s-]/g, ""))
+                      }
+                      onPaste={(e) => {
+                        const text = e.clipboardData.getData("text");
+                        const found = text.match(
+                          /\b(?:[a-f0-9]{48}|[a-f0-9]{12})\b/gi,
+                        );
+                        if (found?.length === 1) {
+                          e.preventDefault();
+                          enter(found[0]);
+                        }
+                      }}
+                    />
+                  </label>
+                  {verify && !valid && (
+                    <p>
+                      Paste the complete code. New emails contain 12 characters.
+                      Older codes contain 48.
+                    </p>
+                  )}
+                  <button
+                    className="primary"
+                    disabled={
+                      busy || !valid || (!info.confirmedHere && !mailPassword)
+                    }
+                    onClick={() => action("verify")}
+                  >
+                    Verify email
+                  </button>
+                  <button
+                    disabled={busy}
+                    onClick={() => {
+                      requestNew(true);
+                      enter("");
+                      say("");
+                    }}
+                  >
+                    Request a different code
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Use your Vestiaire password to send a code to {user.email}.
+                    Only the newest code works for 15 minutes.
+                  </p>
+                  <button
+                    className="primary"
+                    disabled={!mailPassword || busy}
+                    onClick={() => action("verify")}
+                  >
+                    Send verification code
+                  </button>
+                  {resend && Date.parse(info.pendingUntil) > clock && (
+                    <button disabled={busy} onClick={() => requestNew(false)}>
+                      Use existing code
+                    </button>
+                  )}
+                </>
+              )}
+            </section>
+          ))}
+        <p role="status">{notice}</p>
+        <h3>Passkeys and recovery</h3>
         <p>
           Backup code · {info.backup ? "active" : "not set"}
           <br />
@@ -292,31 +420,6 @@ export function Protection() {
             before signing out.
           </p>
         )}
-        {info.mail &&
-          (info.verified ? (
-            <p>Email verified</p>
-          ) : (
-            <>
-              <label>
-                Email verification code · sent to {user.email}
-                <input
-                  value={verify}
-                  maxLength={48}
-                  spellCheck={false}
-                  autoCapitalize="none"
-                  onChange={(e) => enter(e.target.value)}
-                  autoComplete="one-time-code"
-                />
-              </label>
-              <button
-                disabled={!secret || busy}
-                onClick={() => action("verify")}
-              >
-                {verify ? "Verify email" : "Send verification code"}
-              </button>
-            </>
-          ))}
-        <p role="status">{notice}</p>
       </details>
       <details>
         <summary>Community suggestions</summary>

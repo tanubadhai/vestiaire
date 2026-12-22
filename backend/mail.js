@@ -56,7 +56,9 @@ export async function deliver(to, kind, code) {
     subject,
     textContent:
       subject +
-      "\n\nEnter this single-use code in Vestiaire within 15 minutes. Do not share it with anyone. If you did not request it, ignore this message.\n\n" +
+      (kind === "verifyCode"
+        ? "\n\nUse the 12-character code below in Vestiaire within 15 minutes. Only your newest verification email works. Never share this code.\n\n"
+        : "\n\nEnter this single-use code in Vestiaire within 15 minutes. Do not share it with anyone. If you did not request it, ignore this message.\n\n") +
       code,
   });
   if (!result.messageId) throw Error("Delivery was not accepted.");

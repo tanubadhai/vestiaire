@@ -31,7 +31,9 @@ it("uses HTTPS, Atlas-style transactions, separate accounts and persistent prefe
           return { senders: [{ email: "test@example.invalid", active: true }] };
         if (url !== "https://api.brevo.com/v3/smtp/email")
           throw Error("Unexpected external request");
-        mailbox.push(JSON.parse(config.body).textContent.slice(-48));
+        mailbox.push(
+          JSON.parse(config.body).textContent.trim().split("\n").at(-1),
+        );
         return { messageId: "test" };
       };
       return { ok: true, json };
@@ -404,6 +406,7 @@ it("uses HTTPS, Atlas-style transactions, separate accounts and persistent prefe
       .send(recovery)
       .expect(200);
     const sessionHeaders = {
+      "x-vercel-forwarded-for": "192.0.2.1",
       ...headers,
       Cookie: signed.headers["set-cookie"][0].split(";")[0],
     };
@@ -416,8 +419,40 @@ it("uses HTTPS, Atlas-style transactions, separate accounts and persistent prefe
     await api
       .post("/api/auth/verify")
       .set(sessionHeaders)
-      .send({ password: recovery.password, code: mailbox[0] })
+      .send({ code: "ABCDEF123456" })
+      .expect(400);
+    expect(mailbox[0]).toMatch(/^[a-f0-9]{12}$/);
+    const secondLogin = await api
+      .post("/api/auth/login")
+      .set({ ...headers, "x-vercel-forwarded-for": "192.0.2.2" })
+      .send(recovery)
+      .expect(200);
+    await api
+      .post("/api/auth/verify")
+      .set({
+        ...headers,
+        "x-vercel-forwarded-for": "192.0.2.2",
+        Cookie: secondLogin.headers["set-cookie"][0].split(";")[0],
+      })
+      .send({ code: mailbox[0] })
+      .expect(400);
+    await api
+      .post("/api/auth/verify")
+      .set(sessionHeaders)
+      .send({
+        code:
+          " " +
+          mailbox[0].slice(0, 6).toUpperCase() +
+          " - " +
+          mailbox[0].slice(6) +
+          " ",
+      })
       .expect(204);
+    await api
+      .post("/api/auth/verify")
+      .set(sessionHeaders)
+      .send({ code: mailbox[0] })
+      .expect(400);
     const dashboard = await api
       .get("/api/owner")
       .set(sessionHeaders)

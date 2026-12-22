@@ -6,12 +6,28 @@ import assert from "node:assert/strict";
 import express from "express";
 import { resolve } from "node:path";
 import { connect } from "../backend/database.js";
-import { app } from "../backend/app.js";
-import { User } from "../backend/auth.js";
-import { Activity } from "../backend/pulse.js";
+
 const close = await connect(true);
 const address = randomUUID() + "@example.invalid";
 process.env.VESTIAIRE_OWNER_EMAIL = address;
+process.env.BREVO_API_KEY = "mock-only";
+process.env.VESTIAIRE_FROM = address;
+let sent;
+globalThis.fetch = async (url, options) => {
+  const json = async () => {
+    if (url === "https://api.brevo.com/v3/account")
+      return { plan: [{ type: "free", credits: 5 }] };
+    if (url === "https://api.brevo.com/v3/senders")
+      return { senders: [{ email: address, active: true }] };
+    assert.equal(url, "https://api.brevo.com/v3/smtp/email");
+    sent = JSON.parse(options.body).textContent;
+    return { messageId: "mock" };
+  };
+  return { ok: true, json };
+};
+const { app } = await import("../backend/app.js");
+const { Activity } = await import("../backend/pulse.js");
+const password = randomUUID();
 const dir = resolve(process.env.TEST_DIST || "frontend/dist");
 app.use(express.static(dir));
 app.get("/{*path}", (_, res) =>
@@ -35,15 +51,40 @@ try {
   await btn("Create an account").click();
   await p.getByLabel("Name", { exact: true }).fill("Owner");
   await p.getByLabel("Email", { exact: true }).fill(address);
-  await p.getByLabel("Password", { exact: true }).fill(randomUUID());
+  await p.getByLabel("Password", { exact: true }).fill(password);
   await btn("Create account").click();
   await btn("My account").click();
   await text("Usage analytics · Off").waitFor();
   assert.equal(await text("Open owner dashboard").count(), 0);
   assert.equal(await Activity.countDocuments(), 0);
-  await User.updateOne({ email: address }, { $set: { verified: true } });
-  await p.reload();
-  await btn("My account").click();
+  await text("Security & recovery").click();
+  await p.getByLabel("Vestiaire password", { exact: true }).fill(password);
+  await btn("Send verification code").click();
+  await text("Enter your email code").waitFor();
+  assert.equal(
+    await p.getByLabel("Vestiaire password", { exact: true }).count(),
+    0,
+  );
+  const field = p.getByLabel("Email verification code", { exact: true });
+  await field.evaluate((el, body) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", body);
+    el.dispatchEvent(
+      new ClipboardEvent("paste", {
+        clipboardData,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  }, sent);
+  assert.equal((await field.inputValue()).length, 12);
+  await btn("Verify email").click();
+  await text("Email verified").waitFor();
+  await text("Open owner dashboard").waitFor();
+  await text("Security & recovery").click();
+  console.log(
+    "Verified via mock email paste without entering the password twice",
+  );
   await text("Usage analytics · Off").click();
   await btn("Allow usage analytics").click();
   await text("Usage analytics · On").waitFor();

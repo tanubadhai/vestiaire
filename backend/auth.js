@@ -31,6 +31,7 @@ export const User = mongoose.model(
       mailCodeUntil: Date,
       verifyCode: { type: String, select: false },
       verifyCodeUntil: Date,
+      verificationSession: { type: String, select: false },
       passkey: { type: mongoose.Schema.Types.Mixed, select: false },
       revision: { type: Number, default: 0 },
       ready: { type: Boolean, default: false },
@@ -245,6 +246,7 @@ auth.use(async (req, res, next) => {
       }
     });
   }
+  req.sessionDigest = session.digest;
   req.profile = profile(session.user);
   next();
 });
