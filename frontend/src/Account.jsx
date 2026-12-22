@@ -147,7 +147,15 @@ function SignIn({ done }) {
               </>
             ) : (
               <>
-                Welcome <i>back</i>
+                {location.pathname === "/admin" ? (
+                  <>
+                    Owner <i>dashboard</i>
+                  </>
+                ) : (
+                  <>
+                    Welcome <i>back</i>
+                  </>
+                )}
               </>
             )}
           </h1>
@@ -156,7 +164,9 @@ function SignIn({ done }) {
               ? cloud
                 ? "Start with 450 pieces and 120 styled looks. Your uploads stay private. Usage analytics are optional and off by default. We count signups and service errors without storing personal details in those counts."
                 : "Choose a starting wardrobe. You can add your own pieces anytime."
-              : "Sign in to your wardrobe, saved looks and style portrait."}
+              : location.pathname === "/admin"
+                ? "Sign in with your Vestiaire owner account. Verify its email in My account → Security & recovery. Your Brevo login is separate."
+                : "Sign in to your wardrobe, saved looks and style portrait."}
           </p>
           {cloud && (
             <a href="/photo-credits.html" target="_blank" rel="noreferrer">
@@ -275,8 +285,8 @@ export function Account() {
             <p>{user.email}</p>
             {user.id !== "demo" && (
               <>
-                <Protection />
                 <Choices close={() => toggle(false)} />
+                <Protection />
               </>
             )}
             <Offline />

@@ -1,6 +1,6 @@
 # Studio pulse
 
-Open **My account → Open owner dashboard** after verifying the configured owner email. Express checks the current account on every report request. The dashboard response contains no account list, individual event stream, private feedback text or user photos.
+Open [Studio pulse](https://vestiaire-studio-jade.vercel.app/admin) with your Vestiaire account. Under **My account → Security & recovery**, verify the configured owner address in Vestiaire. The verified owner can open **Owner dashboard** from Home or Explore, or select **Open owner dashboard** in My account. Reports refresh every minute while visible. Select **Refresh report** to check changes immediately. Express checks the current account on every report request. The dashboard response contains no account list, individual event stream, private feedback text or user photos.
 
 ## Data collection
 

@@ -143,31 +143,98 @@ function Bars({ title, items }) {
 export function Owner() {
   const { user, pulse } = useData();
   const [data, show] = useState(),
-    [error, warn] = useState(false);
+    [error, warn] = useState(false),
+    [busy, setBusy] = useState(false),
+    [version, refresh] = useState(0);
   useEffect(() => {
     if (!pulse?.owner) return;
     let active = true;
+    setBusy(true);
     api("owner", "GET", undefined, user.id)
       .then((r) => {
-        if (active) show(r);
+        if (active) {
+          show(r);
+          warn(false);
+        }
       })
-      .catch(() => {
-        if (active) warn(true);
+      .catch((e) => {
+        if (active) {
+          if (e.status === 403) show(null);
+          warn(true);
+        }
+      })
+      .finally(() => {
+        if (active) setBusy(false);
       });
     return () => {
       active = false;
     };
-  }, [user.id, pulse?.owner, pulse?.enabled, pulse?.opinion]);
+  }, [user.id, pulse?.owner, pulse?.enabled, pulse?.opinion, version]);
+  useEffect(() => {
+    if (!pulse?.owner) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") refresh((n) => n + 1);
+    }, 60000);
+    return () => window.clearInterval(timer);
+  }, [pulse?.owner]);
+  if (pulse?.error)
+    return <p role="alert">Could not check access. Reload to retry.</p>;
   if (user.id === "demo" || (pulse && !pulse.owner))
     return (
-      <section>
-        <h1>Private dashboard</h1>
-        <Link to="/">Return home</Link>
+      <section className="pulse">
+        <h1>
+          Owner <i>dashboard</i>
+        </h1>
+        {user.id === "demo" ? (
+          <a href="/admin">Exit demo and sign in</a>
+        ) : (
+          <>
+            <p>
+              Only the verified Vestiaire owner can view Studio pulse. Open My
+              account → Security & recovery and check for “Email verified”.
+              Verification in Brevo alone does not verify your Vestiaire
+              account.
+            </p>
+            <p>
+              If your email is already verified, check that you signed in with
+              the configured owner address. Other accounts cannot view
+              analytics.
+            </p>
+            <button
+              className="primary"
+              onClick={() => document.querySelector(".avatar")?.click()}
+            >
+              Open My account
+            </button>
+          </>
+        )}
+        <Link className="outline" to="/">
+          Return home
+        </Link>
       </section>
     );
-  if (error)
-    return <p role="alert">Dashboard unavailable. Please try again later.</p>;
-  if (!data) return <p role="status">Preparing your report…</p>;
+  const controls = (
+    <div className="actions">
+      <button
+        className="outline"
+        disabled={busy}
+        onClick={() => refresh((n) => n + 1)}
+      >
+        {busy ? "Refreshing…" : "Refresh report"}
+      </button>
+      <small role="status">
+        {error
+          ? "Refresh failed. Please try again in a minute."
+          : data
+            ? "Updated " +
+              new Date(data.asOf).toLocaleTimeString() +
+              " · Refreshes every minute while visible."
+            : ""}
+      </small>
+    </div>
+  );
+  if (!data)
+    return error ? controls : <p role="status">Preparing your report…</p>;
   const {
     accounts,
     joined,
@@ -190,6 +257,7 @@ export function Owner() {
       <h1>
         Studio <i>pulse</i>
       </h1>
+      {controls}
       <p>Current accounts and collections · daily boundaries in UTC</p>
       <Metrics
         items={[

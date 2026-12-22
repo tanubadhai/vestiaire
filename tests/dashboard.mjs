@@ -54,6 +54,62 @@ try {
   await text("Registered").waitFor();
   await text("Helpful").waitFor();
   await p.locator("tr").filter({ hasText: "Home" }).waitFor();
+  async function check(active) {
+    const response = p.waitForResponse((r) => r.url() === base + "/api/owner");
+    await btn("Refresh report").click();
+    const report = await (await response).json();
+    assert.equal(report.accounts, 2);
+    assert.equal(report.daily, active);
+    assert.equal(report.weekly, active);
+    assert.equal(report.monthly, active);
+    await p
+      .locator(".pulseStats div")
+      .filter({ hasText: "Today" })
+      .locator("dd")
+      .filter({ hasText: String(active) })
+      .waitFor();
+  }
+  const other = await browser.newContext({ serviceWorkers: "block" });
+  const api = other.request;
+  const created = await api.post(base + "/api/auth/register", {
+    data: {
+      name: "Member",
+      email: randomUUID() + "@example.invalid",
+      password: randomUUID(),
+      starter: "small",
+    },
+  });
+  assert.equal(created.status(), 201);
+  assert.equal((await api.get(base + "/api/owner")).status(), 403);
+  const member = await other.newPage();
+  await member.goto(base + "/admin");
+  await member.getByRole("button", { name: "Open My account" }).click();
+  await member.getByText("Usage analytics · Off").waitFor();
+  assert.equal(await member.getByText("Open owner dashboard").count(), 0);
+  await check(1);
+  await member.getByText("Usage analytics · Off").click();
+  await member.getByText("Allow usage analytics").click();
+  await member.getByText("Usage analytics · On").waitFor();
+  await member.keyboard.press("Escape");
+  const observed = member.waitForResponse(
+    (r) =>
+      r.url() === base + "/api/pulse" &&
+      r.request().method() === "POST" &&
+      r.status() === 204,
+  );
+  await member.getByRole("link", { name: "Wardrobe", exact: true }).click();
+  await observed;
+  await check(2);
+  await p.locator("tr").filter({ hasText: "Wardrobe" }).waitFor();
+  assert.equal(
+    (await api.put(base + "/api/pulse", { data: { enabled: false } })).status(),
+    204,
+  );
+  await check(1);
+  await other.close();
+  console.log(
+    "Second account, dashboard access, refresh, opt-in and opt-out passed",
+  );
   await p.evaluate(
     readFileSync(new URL(import.meta.resolve("axe-core/axe.min.js")), "utf8"),
   );

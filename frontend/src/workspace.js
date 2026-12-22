@@ -100,6 +100,7 @@ export function useWorkspace(user) {
     [user.id, pulse?.enabled],
   );
   async function save(key, id, body, method = id ? "PUT" : "POST") {
+    const feature = section(location.pathname);
     const result = await api(key + (id ? "/" + id : ""), method, body, user.id);
     set((d) => ({
       ...d,
@@ -109,7 +110,7 @@ export function useWorkspace(user) {
           ? d[key].map((x) => (x._id === id ? result : x))
           : d[key].filter((x) => x._id !== id),
     }));
-    if (method !== "DELETE") track("save");
+    if (method !== "DELETE") track("save", feature);
     return result;
   }
   const [community, group] = useState(null);
@@ -137,13 +138,14 @@ export function useWorkspace(user) {
   }
   const pending = useRef(Promise.resolve());
   function remember(key, value) {
+    const feature = section(location.pathname);
     const old = data.preferences[key];
     set((d) => ({ ...d, preferences: { ...d.preferences, [key]: value } }));
     pending.current = pending.current
       .then(() => api("preferences", "PUT", { key, value }, user.id))
       .then(() => {
         if (key !== "recent" && key !== "theme" && !key.startsWith("studio-"))
-          track("save");
+          track("save", feature);
       })
       .catch((e) => {
         set((d) =>

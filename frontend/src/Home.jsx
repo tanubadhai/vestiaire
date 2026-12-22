@@ -47,6 +47,7 @@ const pages = [
   ["/archive", "Fashion archive", "Explore fashion history"],
 ];
 export function Explore() {
+  const { pulse } = useData();
   const [open, toggle] = useState(false);
   return (
     <>
@@ -57,6 +58,11 @@ export function Explore() {
       {open && (
         <Modal title="Explore Vestiaire" close={() => toggle(false)}>
           <div className="directory">
+            {pulse?.owner && (
+              <Link to="/admin" onClick={() => toggle(false)}>
+                Owner dashboard<small>Studio pulse · private analytics</small>
+              </Link>
+            )}
             {pages.map(([p, k, t]) => (
               <Link key={p} to={p} onClick={() => toggle(false)}>
                 {k}
@@ -179,6 +185,7 @@ export function Home() {
         </Link>
       </div>
       <div className="editStrip">
+        {data.pulse?.owner && <Link to="/admin">Owner dashboard ↗</Link>}
         <Link to="/edits">Browse {edits.length} looks</Link>
         <Link to="/swipe">Train my feed</Link>
         <Link to="/lab">Style lab ↗</Link>
